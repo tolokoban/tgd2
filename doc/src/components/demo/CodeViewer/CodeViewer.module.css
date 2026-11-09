@@ -3,11 +3,19 @@
     position: relative;
     font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
     font-size: 0.9rem;
-    margin: 0.5em;
     background: #0d1117;
     color: #eee;
     padding: 0.5em;
     margin: 0.5em;
+    /*
+     * `inline-block` makes the viewer as wide as its longest line.
+     * `max-width` caps it to the column (minus the 2 margins), and
+     * `overflow: auto` then scrolls long lines inside the viewer
+     * instead of widening the page.
+     * `border-box` keeps padding and border inside that max width.
+     */
+    box-sizing: border-box;
+    max-width: calc(100% - 1em);
     overflow: auto;
     box-shadow: 0 0.25em 0.5em #fff1;
     border: 1px solid #fff3;

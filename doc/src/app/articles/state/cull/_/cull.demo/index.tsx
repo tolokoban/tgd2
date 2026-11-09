@@ -1,33 +1,15 @@
 /**
  * Warning! This code has been generated automatically.
  */
-import React from "react";
-import { ViewButton } from "@tolokoban/ui";
-import CodeViewer from "@/components/demo/CodeViewer";
-import Demo from "./cull.demo";
+import DemoCode from "@/components/demo/DemoCode"
+import Demo from "./cull.demo"
 
-const FOCUS = {
-	"Detail #1":
-		"    const camera = new TgdCameraPerspective({\n        transfo: { distance: 5 },\n        far: 100,\n        near: 0.01,\n        fovy: Math.PI / 4,\n        zoom: 1,\n    })\n    ctx.camera = camera\n    new TgdControllerCameraOrbit(ctx, {\n        speedPanning: 0,\n        inertiaOrbit: 1000,\n    })\n    ctx.add(\n        new TgdPainterClear(ctx, {\n            depth: 1,\n            stencil: 0,\n        }),\n        new TgdPainterBackground(ctx, {\n            texture: new TgdTexture2D(ctx).loadBitmap(BackgroundURL),\n        }),\n        new TgdPainterState(ctx, {\n            depth: webglPresetDepth.less,\n            cull: webglPresetCull.front,\n            blend: webglPresetBlend.add,\n            children: [\n                new TgdPainterMeshGltf(ctx, {\n                    asset: assets.glb.suzanne,\n                    material: () =>\n                        new TgdMaterialHull({\n                            color: [0.8, 0.6, 0.1, 1],\n                            expansion: 3,\n                        }),\n                }),\n            ],\n        }),\n        new TgdPainterState(ctx, {\n            depth: webglPresetDepth.less,\n            cull: webglPresetCull.back,\n            children: [\n                new TgdPainterMeshGltf(ctx, {\n                    asset: assets.glb.suzanne,\n                }),\n            ],\n        }),\n    )\n    ctx.paint()",
-};
-const FULL =
-	'import {\n    TgdCameraPerspective,\n    type TgdContext,\n    TgdControllerCameraOrbit,\n    TgdMaterialHull,\n    TgdPainterBackground,\n    TgdPainterClear,\n    TgdPainterMeshGltf,\n    TgdPainterState,\n    TgdTexture2D,\n    webglPresetBlend,\n    webglPresetCull,\n    webglPresetDepth,\n} from "@tolokoban/tgd"\nimport View, { type Assets } from "@/components/demo/Tgd"\n\nimport BackgroundURL from "@/assets/image/dino.webp"\nimport SuzanneURL from "@/assets/mesh/suzanne.glb"\n\nfunction init(ctx: TgdContext, assets: Assets) {\n    const camera = new TgdCameraPerspective({\n        transfo: { distance: 5 },\n        far: 100,\n        near: 0.01,\n        fovy: Math.PI / 4,\n        zoom: 1,\n    })\n    ctx.camera = camera\n    new TgdControllerCameraOrbit(ctx, {\n        speedPanning: 0,\n        inertiaOrbit: 1000,\n    })\n    ctx.add(\n        new TgdPainterClear(ctx, {\n            depth: 1,\n            stencil: 0,\n        }),\n        new TgdPainterBackground(ctx, {\n            texture: new TgdTexture2D(ctx).loadBitmap(BackgroundURL),\n        }),\n        new TgdPainterState(ctx, {\n            depth: webglPresetDepth.less,\n            cull: webglPresetCull.front,\n            blend: webglPresetBlend.add,\n            children: [\n                new TgdPainterMeshGltf(ctx, {\n                    asset: assets.glb.suzanne,\n                    material: () =>\n                        new TgdMaterialHull({\n                            color: [0.8, 0.6, 0.1, 1],\n                            expansion: 3,\n                        }),\n                }),\n            ],\n        }),\n        new TgdPainterState(ctx, {\n            depth: webglPresetDepth.less,\n            cull: webglPresetCull.back,\n            children: [\n                new TgdPainterMeshGltf(ctx, {\n                    asset: assets.glb.suzanne,\n                }),\n            ],\n        }),\n    )\n    ctx.paint()\n}\n\nexport default function Demo() {\n    return (\n        <View\n            onReady={init}\n            options={{\n                depth: true,\n                antialias: true,\n            }}\n            assets={{\n                glb: {\n                    suzanne: SuzanneURL,\n                },\n            }}\n        />\n    )\n}\n';
+const FOCUS = {"Detail #1":"\tconst camera = new TgdCameraPerspective({\n\t\ttransfo: { distance: 5 },\n\t\tfar: 100,\n\t\tnear: 0.01,\n\t\tfovy: Math.PI / 4,\n\t\tzoom: 1,\n\t});\n\tctx.camera = camera;\n\tnew TgdControllerCameraOrbit(ctx, {\n\t\tspeedPanning: 0,\n\t\tinertiaOrbit: 1000,\n\t});\n\tctx.add(\n\t\tnew TgdPainterClear(ctx, {\n\t\t\tdepth: 1,\n\t\t\tstencil: 0,\n\t\t}),\n\t\tnew TgdPainterBackground(ctx, {\n\t\t\ttexture: new TgdTexture2D(ctx).loadBitmap(BackgroundURL),\n\t\t}),\n\t\tnew TgdPainterState(ctx, {\n\t\t\tdepth: webglPresetDepth.less,\n\t\t\tcull: webglPresetCull.front,\n\t\t\tblend: webglPresetBlend.add,\n\t\t\tchildren: [\n\t\t\t\tnew TgdPainterMeshGltf(ctx, {\n\t\t\t\t\tasset: assets.glb.suzanne,\n\t\t\t\t\tmaterial: () =>\n\t\t\t\t\t\tnew TgdMaterialHull({\n\t\t\t\t\t\t\tcolor: [0.8, 0.6, 0.1, 1],\n\t\t\t\t\t\t\texpansion: 3,\n\t\t\t\t\t\t}),\n\t\t\t\t}),\n\t\t\t],\n\t\t}),\n\t\tnew TgdPainterState(ctx, {\n\t\t\tdepth: webglPresetDepth.less,\n\t\t\tcull: webglPresetCull.back,\n\t\t\tchildren: [\n\t\t\t\tnew TgdPainterMeshGltf(ctx, {\n\t\t\t\t\tasset: assets.glb.suzanne,\n\t\t\t\t}),\n\t\t\t],\n\t\t}),\n\t);\n\tctx.paint();"}
+const FULL = "import {\n\tTgdCameraPerspective,\n\ttype TgdContext,\n\tTgdControllerCameraOrbit,\n\tTgdMaterialHull,\n\tTgdPainterBackground,\n\tTgdPainterClear,\n\tTgdPainterMeshGltf,\n\tTgdPainterState,\n\tTgdTexture2D,\n\twebglPresetBlend,\n\twebglPresetCull,\n\twebglPresetDepth,\n} from \"@tolokoban/tgd\";\nimport View, { type Assets } from \"@/components/demo/Tgd\";\n\nimport BackgroundURL from \"@/assets/image/dino.webp\";\nimport SuzanneURL from \"@/assets/mesh/suzanne.glb\";\n\nfunction init(ctx: TgdContext, assets: Assets) {\n\tconst camera = new TgdCameraPerspective({\n\t\ttransfo: { distance: 5 },\n\t\tfar: 100,\n\t\tnear: 0.01,\n\t\tfovy: Math.PI / 4,\n\t\tzoom: 1,\n\t});\n\tctx.camera = camera;\n\tnew TgdControllerCameraOrbit(ctx, {\n\t\tspeedPanning: 0,\n\t\tinertiaOrbit: 1000,\n\t});\n\tctx.add(\n\t\tnew TgdPainterClear(ctx, {\n\t\t\tdepth: 1,\n\t\t\tstencil: 0,\n\t\t}),\n\t\tnew TgdPainterBackground(ctx, {\n\t\t\ttexture: new TgdTexture2D(ctx).loadBitmap(BackgroundURL),\n\t\t}),\n\t\tnew TgdPainterState(ctx, {\n\t\t\tdepth: webglPresetDepth.less,\n\t\t\tcull: webglPresetCull.front,\n\t\t\tblend: webglPresetBlend.add,\n\t\t\tchildren: [\n\t\t\t\tnew TgdPainterMeshGltf(ctx, {\n\t\t\t\t\tasset: assets.glb.suzanne,\n\t\t\t\t\tmaterial: () =>\n\t\t\t\t\t\tnew TgdMaterialHull({\n\t\t\t\t\t\t\tcolor: [0.8, 0.6, 0.1, 1],\n\t\t\t\t\t\t\texpansion: 3,\n\t\t\t\t\t\t}),\n\t\t\t\t}),\n\t\t\t],\n\t\t}),\n\t\tnew TgdPainterState(ctx, {\n\t\t\tdepth: webglPresetDepth.less,\n\t\t\tcull: webglPresetCull.back,\n\t\t\tchildren: [\n\t\t\t\tnew TgdPainterMeshGltf(ctx, {\n\t\t\t\t\tasset: assets.glb.suzanne,\n\t\t\t\t}),\n\t\t\t],\n\t\t}),\n\t);\n\tctx.paint();\n}\n\nexport default function Demo() {\n\treturn (\n\t\t<View\n\t\t\tonReady={init}\n\t\t\toptions={{\n\t\t\t\tdepth: true,\n\t\t\t\tantialias: true,\n\t\t\t}}\n\t\t\tassets={{\n\t\t\t\tglb: {\n\t\t\t\t\tsuzanne: SuzanneURL,\n\t\t\t\t},\n\t\t\t}}\n\t\t/>\n\t);\n}\n"
 
 export default function DemoContainer() {
-	const [full, setFull] = React.useState(false);
-	return (
-		<>
-			<div className="half-left">
-				<Demo />
-			</div>
-			<div className="half-right">
-				<div>
-					<ViewButton variant="elevated" onClick={() => setFull(!full)}>
-						{full ? "Show code details" : "Show full code"}
-					</ViewButton>
-				</div>
-				<CodeViewer language="tsx" value={full ? FULL : FOCUS} />
-			</div>
-		</>
-	);
+    return <>
+        <div className="half-left"><Demo /></div>
+        <DemoCode focus={FOCUS} full={FULL} />
+    </>
 }

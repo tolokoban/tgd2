@@ -1,33 +1,15 @@
 /**
  * Warning! This code has been generated automatically.
  */
-import React from "react";
-import { ViewButton } from "@tolokoban/ui";
-import CodeViewer from "@/components/demo/CodeViewer";
-import Demo from "./_material.demo";
+import DemoCode from "@/components/demo/DemoCode"
+import Demo from "./_material.demo"
 
-const FOCUS = {
-	"Initializing WebGL":
-		'    context.camera.fitSpaceAtTarget(3, 3)\n    const skybox = TgdTextureCube.lazyLoad(context, {\n        size: 4096,\n        posX: PosX,\n        posY: PosY,\n        posZ: PosZ,\n        negX: NegX,\n        negY: NegY,\n        negZ: NegZ,\n    })\n    const node = new TgdPainterNode()\n    for (const x of [-0.5, +0.5]) {\n        for (const y of [-0.5, +0.5]) {\n            for (const z of [-0.5, +0.5]) {\n                const material = new TgdMaterialMirror({\n                    roughness: (x + y + z + 1.5) % 2 === 0 ? 0 : 0.7,\n                    skybox,\n                    tint: z > 0 ? "#fff" : ([...tgdCalcRandom3(), 1] as ArrayNumber4),\n                })\n                const mesh = new TgdPainterMesh(context, {\n                    material,\n                    geometry: new TgdGeometryBox({\n                        center: [x, y, z],\n                    }),\n                })\n                node.add(mesh)\n            }\n        }\n    }',
-};
-const FULL =
-	'import {\n    type TgdContext,\n    TgdPainterClear,\n    TgdPainterState,\n    TgdTextureCube,\n    TgdPainterSkybox,\n    TgdMaterialMirror,\n    TgdPainterMesh,\n    TgdPainterNode,\n    TgdGeometryBox,\n    tgdCalcRandom3,\n    type ArrayNumber4,\n} from "@tolokoban/tgd"\nimport View, { Assets } from "@/components/demo/Tgd"\n\nimport PosX from "@/assets/cubemap/4096/graffiti/posX.webp"\nimport PosY from "@/assets/cubemap/4096/graffiti/posY.webp"\nimport PosZ from "@/assets/cubemap/4096/graffiti/posZ.webp"\nimport NegX from "@/assets/cubemap/4096/graffiti/negX.webp"\nimport NegY from "@/assets/cubemap/4096/graffiti/negY.webp"\nimport NegZ from "@/assets/cubemap/4096/graffiti/negZ.webp"\n\nfunction init(context: TgdContext) {\n    context.camera.fitSpaceAtTarget(3, 3)\n    const skybox = TgdTextureCube.lazyLoad(context, {\n        size: 4096,\n        posX: PosX,\n        posY: PosY,\n        posZ: PosZ,\n        negX: NegX,\n        negY: NegY,\n        negZ: NegZ,\n    })\n    const node = new TgdPainterNode()\n    for (const x of [-0.5, +0.5]) {\n        for (const y of [-0.5, +0.5]) {\n            for (const z of [-0.5, +0.5]) {\n                const material = new TgdMaterialMirror({\n                    roughness: (x + y + z + 1.5) % 2 === 0 ? 0 : 0.7,\n                    skybox,\n                    tint: z > 0 ? "#fff" : ([...tgdCalcRandom3(), 1] as ArrayNumber4),\n                })\n                const mesh = new TgdPainterMesh(context, {\n                    material,\n                    geometry: new TgdGeometryBox({\n                        center: [x, y, z],\n                    }),\n                })\n                node.add(mesh)\n            }\n        }\n    }\n    context.add(\n        new TgdPainterSkybox(context, {\n            camera: context.camera,\n            texture: skybox,\n        }),\n        new TgdPainterClear(context, {\n            depth: 1,\n        }),\n        new TgdPainterState(context, {\n            depth: "less",\n            cull: "back",\n            children: [node],\n        }),\n        (time) => {\n            context.camera.transfo.setEulerRotation(0, time * 5, 0)\n            node.transfo.setEulerRotation(time * 3, 0, 0)\n        },\n    )\n    context.play()\n}\n\nexport default function Demo() {\n    return (\n        <div>\n            <View\n                onReady={init}\n                options={{ alpha: false }}\n                gizmo\n                controller={{\n                    inertiaOrbit: 1000,\n                }}></View>\n        </div>\n    )\n}\n';
+const FOCUS = {"Initializing WebGL":"\tcontext.camera.fitSpaceAtTarget(3, 3);\n\tconst skybox = TgdTextureCube.lazyLoad(context, {\n\t\tsize: 4096,\n\t\tposX: PosX,\n\t\tposY: PosY,\n\t\tposZ: PosZ,\n\t\tnegX: NegX,\n\t\tnegY: NegY,\n\t\tnegZ: NegZ,\n\t});\n\tconst node = new TgdPainterNode();\n\tfor (const x of [-0.5, +0.5]) {\n\t\tfor (const y of [-0.5, +0.5]) {\n\t\t\tfor (const z of [-0.5, +0.5]) {\n\t\t\t\tconst material = new TgdMaterialMirror({\n\t\t\t\t\troughness: (x + y + z + 1.5) % 2 === 0 ? 0 : 0.7,\n\t\t\t\t\tskybox,\n\t\t\t\t\ttint: z > 0 ? \"#fff\" : ([...tgdCalcRandom3(), 1] as ArrayNumber4),\n\t\t\t\t});\n\t\t\t\tconst mesh = new TgdPainterMesh(context, {\n\t\t\t\t\tmaterial,\n\t\t\t\t\tgeometry: new TgdGeometryBox({\n\t\t\t\t\t\tcenter: [x, y, z],\n\t\t\t\t\t}),\n\t\t\t\t});\n\t\t\t\tnode.add(mesh);\n\t\t\t}\n\t\t}\n\t}"}
+const FULL = "import {\n\ttype TgdContext,\n\tTgdPainterClear,\n\tTgdPainterState,\n\tTgdTextureCube,\n\tTgdPainterSkybox,\n\tTgdMaterialMirror,\n\tTgdPainterMesh,\n\tTgdPainterNode,\n\tTgdGeometryBox,\n\ttgdCalcRandom3,\n\ttype ArrayNumber4,\n} from \"@tolokoban/tgd\";\nimport View, { Assets } from \"@/components/demo/Tgd\";\n\nimport PosX from \"@/assets/cubemap/4096/graffiti/posX.webp\";\nimport PosY from \"@/assets/cubemap/4096/graffiti/posY.webp\";\nimport PosZ from \"@/assets/cubemap/4096/graffiti/posZ.webp\";\nimport NegX from \"@/assets/cubemap/4096/graffiti/negX.webp\";\nimport NegY from \"@/assets/cubemap/4096/graffiti/negY.webp\";\nimport NegZ from \"@/assets/cubemap/4096/graffiti/negZ.webp\";\n\nfunction init(context: TgdContext) {\n\tcontext.camera.fitSpaceAtTarget(3, 3);\n\tconst skybox = TgdTextureCube.lazyLoad(context, {\n\t\tsize: 4096,\n\t\tposX: PosX,\n\t\tposY: PosY,\n\t\tposZ: PosZ,\n\t\tnegX: NegX,\n\t\tnegY: NegY,\n\t\tnegZ: NegZ,\n\t});\n\tconst node = new TgdPainterNode();\n\tfor (const x of [-0.5, +0.5]) {\n\t\tfor (const y of [-0.5, +0.5]) {\n\t\t\tfor (const z of [-0.5, +0.5]) {\n\t\t\t\tconst material = new TgdMaterialMirror({\n\t\t\t\t\troughness: (x + y + z + 1.5) % 2 === 0 ? 0 : 0.7,\n\t\t\t\t\tskybox,\n\t\t\t\t\ttint: z > 0 ? \"#fff\" : ([...tgdCalcRandom3(), 1] as ArrayNumber4),\n\t\t\t\t});\n\t\t\t\tconst mesh = new TgdPainterMesh(context, {\n\t\t\t\t\tmaterial,\n\t\t\t\t\tgeometry: new TgdGeometryBox({\n\t\t\t\t\t\tcenter: [x, y, z],\n\t\t\t\t\t}),\n\t\t\t\t});\n\t\t\t\tnode.add(mesh);\n\t\t\t}\n\t\t}\n\t}\n\tcontext.add(\n\t\tnew TgdPainterSkybox(context, {\n\t\t\tcamera: context.camera,\n\t\t\ttexture: skybox,\n\t\t}),\n\t\tnew TgdPainterClear(context, {\n\t\t\tdepth: 1,\n\t\t}),\n\t\tnew TgdPainterState(context, {\n\t\t\tdepth: \"less\",\n\t\t\tcull: \"back\",\n\t\t\tchildren: [node],\n\t\t}),\n\t\t(time) => {\n\t\t\tcontext.camera.transfo.setEulerRotation(0, time * 5, 0);\n\t\t\tnode.transfo.setEulerRotation(time * 3, 0, 0);\n\t\t},\n\t);\n\tcontext.play();\n}\n\nexport default function Demo() {\n\treturn (\n\t\t<div>\n\t\t\t<View\n\t\t\t\tonReady={init}\n\t\t\t\toptions={{ alpha: false }}\n\t\t\t\tgizmo\n\t\t\t\tcontroller={{\n\t\t\t\t\tinertiaOrbit: 1000,\n\t\t\t\t}}\n\t\t\t></View>\n\t\t</div>\n\t);\n}\n"
 
 export default function DemoContainer() {
-	const [full, setFull] = React.useState(false);
-	return (
-		<>
-			<div className="half-left">
-				<Demo />
-			</div>
-			<div className="half-right">
-				<div>
-					<ViewButton variant="elevated" onClick={() => setFull(!full)}>
-						{full ? "Show code details" : "Show full code"}
-					</ViewButton>
-				</div>
-				<CodeViewer language="tsx" value={full ? FULL : FOCUS} />
-			</div>
-		</>
-	);
+    return <>
+        <div className="half-left"><Demo /></div>
+        <DemoCode focus={FOCUS} full={FULL} />
+    </>
 }

@@ -20,6 +20,19 @@ npm start
 
 ## Release notes
 
+### v2.10.0
+
+- **New TgdGeometryTetrahedron, TgdGeometryCube, TgdGeometryOctahedron, TgdGeometryDodecahedron and TgdGeometryIcosahedron**: The five Platonic solids, with flat shading and `POSITION`, `NORMAL` and `TEXCOORD_0` attributes. Their vertices lie on a sphere of radius 1, and the `scale` option (`number | ArrayNumber3 | TgdVec3`) can stretch them along each axis while keeping the normals right.
+- **TgdInputPointer.eventScale and TgdInputPointer.eventRotate**: New events for the two fingers gestures on touch screens (pinch to scale, twist to rotate), centered between the fingers. Without a touch screen, Shift+drag emulates them around the point where the pointer went down: horizontal moves rotate, vertical moves scale. Tune it with `shiftDragWidthPerTurn` (fraction of the canvas width for a full turn, default `1`) and `shiftDragHeightPerDoubling` (fraction of the canvas height to double the scale, default `0.5`), or disable it with `shiftDragGesture = false`. `eventScaleStart`/`eventRotateStart` and `eventScaleEnd`/`eventRotateEnd` tell when a gesture begins and ends, so you can save the state of what you transform.
+- **TgdControllerCameraOrbit slow orbit (breaking)**: Slow orbiting now needs **Ctrl+Shift**+drag instead of Shift+drag, because Shift+drag is the new rotate/scale gesture.
+- **TgdInputPointer.detach() fix**: The `pointerdown` listener was not removed. `pointercancel` is now handled like `pointerup`.
+- **TgdPainterShadowOptions.backFaces (breaking)**: New option, `true` by default: only the back faces are rendered in the shadow texture. A lit face is no longer compared with itself, which removes the "shadow acne" (stripes on the faces almost parallel to the light). Open meshes, like a single-sided plane, don't cast shadows anymore with this default: set `backFaces: false` to get the previous behaviour.
+- **TgdFilterDeferredShadingShadowOptions.slopeBias**: The bias of the shadow now grows with the angle between the surface and the light (`bias + slopeBias * texelSize * tan(angle)`, default `slopeBias: 1`). When `textureNormals` is given, the surfaces turned away from the light are always in the shadow, so the back faces rendered by `TgdPainterShadow` don't get acne either.
+
+### v2.9.1
+
+- **TgdMaterialToon.specularSharpness fix (breaking)**: The value was used the wrong way: 0 gave a hard edge to the specular spot and 1 a soft one. Now 1 is very sharp and 0 is very soft. The default changed from `0.9` to `0.1`, so the default look stays the same. If you set `specularSharpness` yourself, replace your value `x` with `1 - x` to keep the same look.
+
 ### v2.9.0
 
 - **TgdFilterDeferredShadingOptions.cavity.outline**: The cavity finds a valley on each silhouette, which gave a dark contour on the objects in front of other objects, but not in front of nothing. With the new `outline` option (default `true`), the contour is drawn everywhere: where nothing has been painted next to an object, the filter now outputs a transparent black instead of `(0, 0, 0, 0)`, which darkens what is behind it with an alpha blending. This costs 4 texture reads on these pixels. Set `outline: false` to remove the contour everywhere: the cavity is then ignored where the depth jumps between neighbour pixels (if `textureDepth` is given).

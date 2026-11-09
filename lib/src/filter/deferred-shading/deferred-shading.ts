@@ -166,8 +166,23 @@ export interface TgdFilterDeferredShadingOptions {
      *
      * `accuracy` is ignored because the projection is always computed per pixel.
      */
-    shadow?: Omit<TgdMaterialShadowOptions, "material" | "accuracy">
+    shadow?: TgdFilterDeferredShadingShadowOptions
     name?: string
+}
+
+export interface TgdFilterDeferredShadingShadowOptions
+    extends Omit<TgdMaterialShadowOptions, "material" | "accuracy"> {
+    /**
+     * Extra bias for the surfaces that are not facing the light, to prevent "shadow acne".
+     * The bias becomes `bias + slopeBias * texelSize * tan(angle)`, where `texelSize` is the size
+     * of a texel of the shadow map in world space, and `angle` is between the normal and the light.
+     *
+     * It needs `textureNormals`. Without them, only `bias` is used.
+     * With the normals, the surfaces turned away from the light are always in the shadow.
+     *
+     * Default to **1**.
+     */
+    slopeBias?: number
 }
 
 /**
@@ -245,6 +260,10 @@ export class TgdFilterDeferredShading extends TgdFilter {
      */
     public shadowBias: number
     /**
+     * @see {@link TgdFilterDeferredShadingShadowOptions.slopeBias}
+     */
+    public shadowSlopeBias: number
+    /**
      * @see {@link TgdMaterialShadowOptions.color}
      */
     public shadowColor: TgdColor
@@ -316,7 +335,7 @@ export class TgdFilterDeferredShading extends TgdFilter {
         const shadingPart = skybox ? shadingEffect(skybox, textureMaterial, combineWithLight) : null
         const cavityPart = cavity ? cavityEffect(cavityOutline, Boolean(textureDepth)) : null
         const aoPart = ambientOcclusion ? ambientOcclusionEffect(ambientOcclusion.texture, combineWithLight) : null
-        const shadowPart = shadow ? shadowEffect(shadow) : null
+        const shadowPart = shadow ? shadowEffect(shadow, Boolean(textureNormals)) : null
         super({
             name: options.name ?? `TgdFilterDeferredShading/${TgdFilter.id++}`,
             textures: {
@@ -400,6 +419,7 @@ export class TgdFilterDeferredShading extends TgdFilter {
         this.light = options.light ?? new TgdLight()
         this.shadowCamera = shadow?.camera ?? null
         this.shadowBias = shadow?.bias ?? TGD_SHADOW_DEFAULT_BIAS
+        this.shadowSlopeBias = shadow?.slopeBias ?? 1
         this.shadowColor = new TgdColor(shadow?.color ?? TGD_SHADOW_DEFAULT_COLOR)
         this.cavityRidge = cavity?.ridge ?? 1
         this.cavityValley = cavity?.valley ?? 1

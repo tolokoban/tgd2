@@ -6,12 +6,49 @@ import { TgdTexture2D } from "@tgd/texture"
 import { TgdProgram } from "@tgd/program"
 
 export type TgdMaterialToonOptions = Partial<{
+    /**
+     * A color (RGBA) or a texture.
+     * The color is hardcoded in the shader, so it cannot be changed later.
+     * A texture is not owned by the material and will not be deleted with it.
+     *
+     * Default to `[0.8, 0.6, 0.1, 1]`.
+     */
     color: TgdVec4 | ArrayNumber4 | TgdTexture2D
+    /**
+     * Directional light. Its alpha channel is used as intensity.
+     */
     light: TgdLight
+    /**
+     * Light added everywhere, whatever the orientation of the surface.
+     * Only its color is used, and its alpha channel is the intensity.
+     *
+     * Default to white with an intensity of 1.
+     */
     ambient: TgdLight
+    /**
+     * Sharpness of the specular spot's edge, between 0 and 1.
+     * With 1 the edge is hard, with 0 it fades over the whole spot.
+     *
+     * Default to `0.1`.
+     */
     specularSharpness: number
+    /**
+     * Size of the specular spot, between 0 (no spot) and 1 (biggest spot).
+     *
+     * Default to `0.1`.
+     */
     specularSize: number
+    /**
+     * Brightness of the specular spot. Use 0 to remove it.
+     *
+     * Default to `0.5`.
+     */
     specularIntensity: number
+    /**
+     * Number of discrete light levels used for the cel shading.
+     *
+     * Default to `3`.
+     */
     shades: number
 }>
 
@@ -24,7 +61,7 @@ export class TgdMaterialToon extends TgdMaterial {
         direction: new TgdVec3(0.2, -0.3, -0.6).normalize(),
     })
     public ambient = new TgdLight({ color: new TgdVec4(0.2, 0.1, 0, 0) })
-    public specularSharpness = 0.9
+    public specularSharpness = 0.1
     public specularSize = 0.1
     public specularIntensity = 0.5
     public shades = 3
@@ -72,7 +109,7 @@ export class TgdMaterialToon extends TgdMaterial {
                 `vec3 normal2 = mat3(uniModelViewMatrix) * normal;`,
                 `float spec = max(0.0, reflect(uniLightDir, normal2).z);`,
                 `float a = 1.0 - uniSpecularSize;`,
-                `float b = a + (1.0 - a) * (1.0 * uniSpecularSharpness);`,
+                `float b = a + (1.0 - a) * (1.0 - uniSpecularSharpness);`,
                 `spec = smoothstep(a, b, spec) * uniSpecularIntensity;`,
                 `color = vec4(`,
                 `  color.rgb * (`,

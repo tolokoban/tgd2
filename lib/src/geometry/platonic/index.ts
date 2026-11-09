@@ -1,0 +1,6 @@
+export * from "./cube"
+export * from "./dodecahedron"
+export * from "./icosahedron"
+export * from "./octahedron"
+export { type TgdGeometryPlatonicSolidOptions } from "./platonic"
+export * from "./tetrahedron"

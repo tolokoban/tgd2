@@ -1,25 +1,15 @@
 /**
  * Warning! This code has been generated automatically.
  */
-import React from "react"
-import { ViewButton } from "@tolokoban/ui"
-import CodeViewer from "@/components/demo/CodeViewer"
+import DemoCode from "@/components/demo/DemoCode"
 import Demo from "./skybox.demo"
 
 const FOCUS = {"Detail #1":"\tconst camera = new TgdCameraPerspective({\n\t\ttransfo: {\n\t\t\tdistance: 6,\n\t\t},\n\t});\n\tcontext.camera = camera;\n\tnew TgdControllerCameraOrbit(context, {\n\t\tinertiaOrbit: 1000,\n\t});\n\tcontext.camera.debug();\n\tconst skybox = new TgdPainterSkybox(context, {\n\t\tcamera: context.camera,\n\t\ttexture: {\n\t\t\timagePosX: assets.image.imagePosX,\n\t\t\timagePosY: assets.image.imagePosY,\n\t\t\timagePosZ: assets.image.imagePosZ,\n\t\t\timageNegX: assets.image.imageNegX,\n\t\t\timageNegY: assets.image.imageNegY,\n\t\t\timageNegZ: assets.image.imageNegZ,\n\t\t},\n\t});\n\tconst clear = new TgdPainterClear(context, {\n\t\tdepth: 1,\n\t});\n\tconst cube = new TgdPainterMesh(context);\n\tconst axes = new TgdPainterAxes(context, { scale: 3 });\n\tconst state = new TgdPainterState(context, {\n\t\tdepth: webglPresetDepth.lessOrEqual,\n\t\tchildren: [axes, cube, skybox],\n\t});\n\tcontext.add(clear, state);\n\tcontext.paint();\n\treturn { camera };"}
 const FULL = "import React from \"react\";\nimport {\n\ttgdActionCreateTransfoInterpolation,\n\ttype TgdCamera,\n\tTgdCameraPerspective,\n\ttype TgdContext,\n\tTgdControllerCameraOrbit,\n\ttgdEasingFunctionInOutCubic,\n\tTgdPainterAxes,\n\tTgdPainterClear,\n\tTgdPainterMesh,\n\tTgdPainterSkybox,\n\tTgdPainterState,\n\tTgdQuat,\n\ttype TgdQuatFace,\n\twebglPresetDepth,\n} from \"@tolokoban/tgd\";\n\nimport View, { type Assets } from \"@/components/demo/Tgd\";\nimport { ViewButton } from \"@tolokoban/ui\";\n\nimport imagePosX from \"./posX.webp\"; // +X\nimport imagePosY from \"./posY.webp\"; // +Y\nimport imagePosZ from \"./posZ.webp\"; // +Z\nimport imageNegX from \"./negX.webp\"; // -X\nimport imageNegY from \"./negY.webp\"; // -Y\nimport imageNegZ from \"./negZ.webp\"; // -Z\n\nimport styles from \"./skybox.demo.module.css\";\n\nfunction init(\n\tcontext: TgdContext,\n\tassets: Assets,\n): {\n\tcamera: TgdCamera;\n} {\n\tconst camera = new TgdCameraPerspective({\n\t\ttransfo: {\n\t\t\tdistance: 6,\n\t\t},\n\t});\n\tcontext.camera = camera;\n\tnew TgdControllerCameraOrbit(context, {\n\t\tinertiaOrbit: 1000,\n\t});\n\tcontext.camera.debug();\n\tconst skybox = new TgdPainterSkybox(context, {\n\t\tcamera: context.camera,\n\t\ttexture: {\n\t\t\timagePosX: assets.image.imagePosX,\n\t\t\timagePosY: assets.image.imagePosY,\n\t\t\timagePosZ: assets.image.imagePosZ,\n\t\t\timageNegX: assets.image.imageNegX,\n\t\t\timageNegY: assets.image.imageNegY,\n\t\t\timageNegZ: assets.image.imageNegZ,\n\t\t},\n\t});\n\tconst clear = new TgdPainterClear(context, {\n\t\tdepth: 1,\n\t});\n\tconst cube = new TgdPainterMesh(context);\n\tconst axes = new TgdPainterAxes(context, { scale: 3 });\n\tconst state = new TgdPainterState(context, {\n\t\tdepth: webglPresetDepth.lessOrEqual,\n\t\tchildren: [axes, cube, skybox],\n\t});\n\tcontext.add(clear, state);\n\tcontext.paint();\n\treturn { camera };\n}\n\nexport default function Demo() {\n\tconst [camera, setCamera] = React.useState<TgdCamera | null>(null);\n\tconst refContext = React.useRef<TgdContext | null>(null);\n\tconst handleReady = (context: TgdContext, assets: Assets) => {\n\t\tconst resources = init(context, assets);\n\t\tsetCamera(resources.camera);\n\t\trefContext.current = context;\n\t};\n\tconst face = (value: TgdQuatFace) => {\n\t\tconst context = refContext.current;\n\t\tif (!camera || !context) return;\n\n\t\tconst orientation = TgdQuat.fromFace(value);\n\t\tcontext.animSchedule({\n\t\t\taction: tgdActionCreateTransfoInterpolation(\n\t\t\t\tcamera.transfo,\n\t\t\t\t{},\n\t\t\t\t{\n\t\t\t\t\torientation,\n\t\t\t\t},\n\t\t\t),\n\t\t\tduration: 0.3,\n\t\t\teasingFunction: tgdEasingFunctionInOutCubic,\n\t\t});\n\t};\n\treturn (\n\t\t<View\n\t\t\tclassName={styles.skybox}\n\t\t\tgizmo\n\t\t\tonReady={handleReady}\n\t\t\tassets={{\n\t\t\t\timage: {\n\t\t\t\t\timagePosX,\n\t\t\t\t\timagePosY,\n\t\t\t\t\timagePosZ,\n\t\t\t\t\timageNegX,\n\t\t\t\t\timageNegY,\n\t\t\t\t\timageNegZ,\n\t\t\t\t},\n\t\t\t}}\n\t\t>\n\t\t\t<footer className={styles.footer}>\n\t\t\t\t<ViewButton onClick={() => face(\"+X+Y+Z\")}>Reset</ViewButton>\n\t\t\t\t<ViewButton onClick={() => face(\"-Z-Y-X\")}>+X</ViewButton>\n\t\t\t\t<ViewButton onClick={() => face(\"+X+Z-Y\")}>+Y</ViewButton>\n\t\t\t\t<ViewButton onClick={() => face(\"+X-Y-Z\")}>+Z</ViewButton>\n\t\t\t\t<ViewButton onClick={() => face(\"+Z-Y+X\")}>-X</ViewButton>\n\t\t\t\t<ViewButton onClick={() => face(\"+X-Z+Y\")}>-Y</ViewButton>\n\t\t\t\t<ViewButton onClick={() => face(\"-X-Y+Z\")}>-Z</ViewButton>\n\t\t\t</footer>\n\t\t</View>\n\t);\n}\n"
 
 export default function DemoContainer() {
-    const [full, setFull] = React.useState(false)
     return <>
         <div className="half-left"><Demo /></div>
-        <div className="half-right">
-            <div>
-                <ViewButton variant="elevated" onClick={() => setFull(!full)}>
-                    {full ? "Show code details" : "Show full code"}
-                </ViewButton>
-            </div>
-            <CodeViewer language="tsx" value={full ? FULL : FOCUS} />
-        </div>
+        <DemoCode focus={FOCUS} full={FULL} />
     </>
 }

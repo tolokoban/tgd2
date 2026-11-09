@@ -322,7 +322,7 @@ export class TgdControllerCameraOrbit {
 
         this.currentGesture = GestureEnum.Orbit
         if (this.geo) {
-            const speed = keyboard.isDown("Shift") ? 0.2 : 2
+            const speed = event.ctrlKey && event.shiftKey ? 0.2 : 2
             const lngDelta = keyboard.isDown("x") ? 0 : speed * (event.previous.x - event.current.x)
             const latDelta = keyboard.isDown("y") ? 0 : speed * (event.previous.y - event.current.y)
             const lng = this.geo.lng + lngDelta
@@ -333,7 +333,12 @@ export class TgdControllerCameraOrbit {
 
         if (keyboard.isDown("z")) return this.handleRotateAroundZ(event)
 
-        this.orbit(event.current.x - event.previous.x, event.current.y - event.previous.y, event.shiftKey)
+        this.orbit(
+            event.current.x - event.previous.x,
+            event.current.y - event.previous.y,
+            // Shift alone is used by the Shift+drag rotate/scale gesture of TgdInputPointer.
+            event.ctrlKey && event.shiftKey,
+        )
     }
 
     private orbit(deltaX: number, deltaY: number, slowDown: boolean) {

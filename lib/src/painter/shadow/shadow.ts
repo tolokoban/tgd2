@@ -40,6 +40,19 @@ export interface TgdPainterShadowOptions<C extends TgdCamera = TgdCamera> {
      * `children` and `visible` work like in {@link TgdPainterMeshes}.
      */
     meshes?: TgdMesh[]
+    /**
+     * If `true`, only the back faces are rendered in the shadow texture (the front faces are culled).
+     *
+     * A lit face is then compared with the back of the mesh, far behind it, instead of with itself,
+     * which removes the "shadow acne" on faces almost parallel to the light.
+     * The faces turned away from the light are still compared with themselves, but they are
+     * not lit anyway ({@link TgdFilterDeferredShading} puts them in the shadow).
+     *
+     * Use `false` for open meshes (a single-sided plane has no back face, so it would cast no shadow).
+     *
+     * Default to **true**.
+     */
+    backFaces?: boolean
 }
 
 /**
@@ -73,6 +86,10 @@ export class TgdPainterShadow<C extends TgdCamera = TgdCamera> extends TgdPainte
      * Size in pixels of the largest side of {@link TgdPainterShadow.texture}.
      */
     public resolution: number
+    /**
+     * @see {@link TgdPainterShadowOptions.backFaces}
+     */
+    public backFaces: boolean
 
     private readonly tree: TgdMeshTree
     private framebuffer: WebGLFramebuffer | null = null
@@ -95,6 +112,7 @@ export class TgdPainterShadow<C extends TgdCamera = TgdCamera> extends TgdPainte
         }
         this.camera = options.camera
         this.resolution = options.resolution ?? 1024
+        this.backFaces = options.backFaces ?? true
         this.texture = new TgdTexture2D(context, {
             name: `${this.name}/texture`,
             storage: {
@@ -148,7 +166,7 @@ export class TgdPainterShadow<C extends TgdCamera = TgdCamera> extends TgdPainte
         const previousCull = webglCullGet(context)
         const previousBlend = webglBlendGet(context)
         webglDepthSet(context, webglPresetDepth.less)
-        webglCullSet(context, webglPresetCull.back)
+        webglCullSet(context, this.backFaces ? webglPresetCull.front : webglPresetCull.back)
         // Blending is not possible on 32 bits float textures without EXT_float_blend.
         webglBlendSet(context, webglPresetBlend.off)
         // Nothing can be farther than the far plane.

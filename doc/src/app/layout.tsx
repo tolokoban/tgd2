@@ -1,4 +1,4 @@
-import { Theme, ViewStrip, ViewPanel, ModalProvider } from "@tolokoban/ui";
+import { Theme, ModalProvider } from "@tolokoban/ui";
 
 import { version } from "../../../package.json";
 import { isRouteEqualTo, makeGoto } from "./routes";
@@ -9,13 +9,7 @@ import Style from "./layout.module.css";
 export default function Layout({ children }: { children: React.ReactNode }) {
 	return (
 		<ModalProvider>
-			<ViewStrip
-				className={Style.layout}
-				fullsize
-				color="primary-1"
-				orientation="row"
-				template="*1"
-			>
+			<div className={Style.layout}>
 				<aside>
 					<button
 						className={classFor("/")}
@@ -50,11 +44,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 					</div>
 				</aside>
 				<main>
-					<ViewPanel color="neutral-1" padding="S" overflow="auto">
-						{children}
-					</ViewPanel>
+					<div className={Style.content}>{children}</div>
 				</main>
-			</ViewStrip>
+			</div>
 		</ModalProvider>
 	);
 }

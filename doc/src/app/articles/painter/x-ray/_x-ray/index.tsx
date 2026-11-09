@@ -1,33 +1,15 @@
 /**
  * Warning! This code has been generated automatically.
  */
-import React from "react";
-import { ViewButton } from "@tolokoban/ui";
-import CodeViewer from "@/components/demo/CodeViewer";
-import Demo from "./x-ray.demo";
+import DemoCode from "@/components/demo/DemoCode"
+import Demo from "./x-ray.demo"
 
-const FOCUS = {
-	"Initializing WebGL":
-		"    const clear = new TgdPainterClear(context, {\n        color: [0, 0, 0, 1],\n        depth: 1,\n    })\n    const brain = new TgdPainterXRay(context, {\n        color: [0.1, 0.2, 1, 1],\n        exponent: 1.2,\n        intensity: 4,\n        geometry: new TgdGeometryGltf({ data: assets.glb.brain }),\n    })\n    const suzanne = new TgdPainterXRay(context, {\n        color: [1, 0.333, 0.1, 1],\n        exponent: 5,\n        intensity: 20,\n        geometry: new TgdGeometryGltf({\n            data: assets.glb.suzanne,\n        }),\n    })\n    const state = new TgdPainterState(context, {\n        children: [brain, suzanne],\n        depth: webglPresetDepth.less,\n    })\n    context.add(clear, state)\n    context.paint()\n    context.camera.transfo.distance = 5\n    new TgdControllerCameraOrbit(context, {\n        inertiaOrbit: 2000,\n    })",
-};
-const FULL =
-	'import {\n    type TgdContext,\n    TgdControllerCameraOrbit,\n    TgdGeometryGltf,\n    TgdPainterXRay,\n    TgdPainterClear,\n    TgdPainterState,\n    webglPresetDepth,\n} from "@tolokoban/tgd"\nimport View, { type Assets } from "@/components/demo/Tgd"\n\nimport BrainURL from "@/assets/mesh/brain.glb"\nimport SuzanneURL from "@/assets/mesh/suzanne.glb"\n\nfunction init(context: TgdContext, assets: Assets) {\n    const clear = new TgdPainterClear(context, {\n        color: [0, 0, 0, 1],\n        depth: 1,\n    })\n    const brain = new TgdPainterXRay(context, {\n        color: [0.1, 0.2, 1, 1],\n        exponent: 1.2,\n        intensity: 4,\n        geometry: new TgdGeometryGltf({ data: assets.glb.brain }),\n    })\n    const suzanne = new TgdPainterXRay(context, {\n        color: [1, 0.333, 0.1, 1],\n        exponent: 5,\n        intensity: 20,\n        geometry: new TgdGeometryGltf({\n            data: assets.glb.suzanne,\n        }),\n    })\n    const state = new TgdPainterState(context, {\n        children: [brain, suzanne],\n        depth: webglPresetDepth.less,\n    })\n    context.add(clear, state)\n    context.paint()\n    context.camera.transfo.distance = 5\n    new TgdControllerCameraOrbit(context, {\n        inertiaOrbit: 2000,\n    })\n    return (uniforms: Record<string, number>) => {\n        const exponent1 = uniforms.exponent1 ?? 1.2\n        const intensity1 = uniforms.intensity1 ?? 4\n        brain.exponent = exponent1\n        brain.intensity = intensity1\n        const exponent2 = uniforms.exponent2 ?? 5\n        const intensity2 = uniforms.intensity2 ?? 20\n        suzanne.exponent = exponent2\n        suzanne.intensity = intensity2\n        context.paint()\n    }\n}\n\nexport default function Demo() {\n    return (\n        <View\n            onReady={init}\n            assets={{\n                glb: {\n                    brain: BrainURL,\n                    suzanne: SuzanneURL,\n                },\n            }}\n            settings={{\n                exponent1: {\n                    label: "exponent (brain)",\n                    value: 1.2,\n                    min: -20,\n                    max: 20,\n                },\n                intensity1: {\n                    label: "intentity (brain)",\n                    value: 4,\n                    min: 0,\n                    max: 20,\n                },\n                exponent2: {\n                    label: "exponent (monkey)",\n                    value: 5,\n                    min: -20,\n                    max: 20,\n                },\n                intensity2: {\n                    label: "intentity (monkey)",\n                    value: 20,\n                    min: 0,\n                    max: 20,\n                },\n            }}\n        />\n    )\n}\n';
+const FOCUS = {"Initializing WebGL":"\tconst clear = new TgdPainterClear(context, {\n\t\tcolor: [0, 0, 0, 1],\n\t\tdepth: 1,\n\t});\n\tconst brain = new TgdPainterXRay(context, {\n\t\tcolor: [0.1, 0.2, 1, 1],\n\t\texponent: 1.2,\n\t\tintensity: 4,\n\t\tgeometry: new TgdGeometryGltf({ data: assets.glb.brain }),\n\t});\n\tconst suzanne = new TgdPainterXRay(context, {\n\t\tcolor: [1, 0.333, 0.1, 1],\n\t\texponent: 5,\n\t\tintensity: 20,\n\t\tgeometry: new TgdGeometryGltf({\n\t\t\tdata: assets.glb.suzanne,\n\t\t}),\n\t});\n\tconst state = new TgdPainterState(context, {\n\t\tchildren: [brain, suzanne],\n\t\tdepth: webglPresetDepth.less,\n\t});\n\tcontext.add(clear, state);\n\tcontext.paint();\n\tcontext.camera.transfo.distance = 5;\n\tnew TgdControllerCameraOrbit(context, {\n\t\tinertiaOrbit: 2000,\n\t});"}
+const FULL = "import {\n\ttype TgdContext,\n\tTgdControllerCameraOrbit,\n\tTgdGeometryGltf,\n\tTgdPainterXRay,\n\tTgdPainterClear,\n\tTgdPainterState,\n\twebglPresetDepth,\n} from \"@tolokoban/tgd\";\nimport View, { type Assets } from \"@/components/demo/Tgd\";\n\nimport BrainURL from \"@/assets/mesh/brain.glb\";\nimport SuzanneURL from \"@/assets/mesh/suzanne.glb\";\n\nfunction init(context: TgdContext, assets: Assets) {\n\tconst clear = new TgdPainterClear(context, {\n\t\tcolor: [0, 0, 0, 1],\n\t\tdepth: 1,\n\t});\n\tconst brain = new TgdPainterXRay(context, {\n\t\tcolor: [0.1, 0.2, 1, 1],\n\t\texponent: 1.2,\n\t\tintensity: 4,\n\t\tgeometry: new TgdGeometryGltf({ data: assets.glb.brain }),\n\t});\n\tconst suzanne = new TgdPainterXRay(context, {\n\t\tcolor: [1, 0.333, 0.1, 1],\n\t\texponent: 5,\n\t\tintensity: 20,\n\t\tgeometry: new TgdGeometryGltf({\n\t\t\tdata: assets.glb.suzanne,\n\t\t}),\n\t});\n\tconst state = new TgdPainterState(context, {\n\t\tchildren: [brain, suzanne],\n\t\tdepth: webglPresetDepth.less,\n\t});\n\tcontext.add(clear, state);\n\tcontext.paint();\n\tcontext.camera.transfo.distance = 5;\n\tnew TgdControllerCameraOrbit(context, {\n\t\tinertiaOrbit: 2000,\n\t});\n\treturn (uniforms: Record<string, number>) => {\n\t\tconst exponent1 = uniforms.exponent1 ?? 1.2;\n\t\tconst intensity1 = uniforms.intensity1 ?? 4;\n\t\tbrain.exponent = exponent1;\n\t\tbrain.intensity = intensity1;\n\t\tconst exponent2 = uniforms.exponent2 ?? 5;\n\t\tconst intensity2 = uniforms.intensity2 ?? 20;\n\t\tsuzanne.exponent = exponent2;\n\t\tsuzanne.intensity = intensity2;\n\t\tcontext.paint();\n\t};\n}\n\nexport default function Demo() {\n\treturn (\n\t\t<View\n\t\t\tonReady={init}\n\t\t\tassets={{\n\t\t\t\tglb: {\n\t\t\t\t\tbrain: BrainURL,\n\t\t\t\t\tsuzanne: SuzanneURL,\n\t\t\t\t},\n\t\t\t}}\n\t\t\tsettings={{\n\t\t\t\texponent1: {\n\t\t\t\t\tlabel: \"exponent (brain)\",\n\t\t\t\t\tvalue: 1.2,\n\t\t\t\t\tmin: -20,\n\t\t\t\t\tmax: 20,\n\t\t\t\t},\n\t\t\t\tintensity1: {\n\t\t\t\t\tlabel: \"intentity (brain)\",\n\t\t\t\t\tvalue: 4,\n\t\t\t\t\tmin: 0,\n\t\t\t\t\tmax: 20,\n\t\t\t\t},\n\t\t\t\texponent2: {\n\t\t\t\t\tlabel: \"exponent (monkey)\",\n\t\t\t\t\tvalue: 5,\n\t\t\t\t\tmin: -20,\n\t\t\t\t\tmax: 20,\n\t\t\t\t},\n\t\t\t\tintensity2: {\n\t\t\t\t\tlabel: \"intentity (monkey)\",\n\t\t\t\t\tvalue: 20,\n\t\t\t\t\tmin: 0,\n\t\t\t\t\tmax: 20,\n\t\t\t\t},\n\t\t\t}}\n\t\t/>\n\t);\n}\n"
 
 export default function DemoContainer() {
-	const [full, setFull] = React.useState(false);
-	return (
-		<>
-			<div className="half-left">
-				<Demo />
-			</div>
-			<div className="half-right">
-				<div>
-					<ViewButton variant="elevated" onClick={() => setFull(!full)}>
-						{full ? "Show code details" : "Show full code"}
-					</ViewButton>
-				</div>
-				<CodeViewer language="tsx" value={full ? FULL : FOCUS} />
-			</div>
-		</>
-	);
+    return <>
+        <div className="half-left"><Demo /></div>
+        <DemoCode focus={FOCUS} full={FULL} />
+    </>
 }

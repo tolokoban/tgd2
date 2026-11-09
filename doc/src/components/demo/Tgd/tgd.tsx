@@ -191,10 +191,7 @@ export default function Tgd<T extends SettingsDefinitions>({
 	if (noBorder || fullscreen) {
 		const style: CSSProperties = fullscreen
 			? {}
-			: {
-					width: landscape ? width : height,
-					height: landscape ? height : width,
-				}
+			: screenStyle(landscape, width, height)
 		return (
 			<div
 				ref={refScreen}
@@ -247,10 +244,7 @@ export default function Tgd<T extends SettingsDefinitions>({
 				<div
 					ref={refScreen}
 					className={styles.screen}
-					style={{
-						width: landscape ? width : height,
-						height: landscape ? height : width,
-					}}
+					style={screenStyle(landscape, width, height)}
 				>
 					<canvas className={styles.canvas} ref={mountCanvas} />
 					{settingValues && (
@@ -270,6 +264,33 @@ export default function Tgd<T extends SettingsDefinitions>({
 			</div>
 		</div>
 	)
+}
+
+/**
+ * When both dimensions are in pixels, they are used as a maximum width and an
+ * aspect ratio: the screen shrinks to fit narrow containers (see `.screen` in
+ * `tgd.module.css`). Other units (`%`, `em`, ...) are used as is.
+ */
+function screenStyle(
+	landscape: boolean,
+	width: string,
+	height: string,
+): CSSProperties {
+	const w = landscape ? width : height
+	const h = landscape ? height : width
+	const pxW = parsePixels(w)
+	const pxH = parsePixels(h)
+	if (pxW === null || pxH === null) return { width: w, height: h }
+
+	return { width: w, aspectRatio: `${pxW} / ${pxH}` }
+}
+
+function parsePixels(value: string): number | null {
+	const match = /^\s*([0-9.]+)\s*px\s*$/.exec(value)
+	if (!match) return null
+
+	const pixels = Number(match[1])
+	return Number.isFinite(pixels) && pixels > 0 ? pixels : null
 }
 
 async function loadAssets({

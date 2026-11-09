@@ -1,4 +1,6 @@
 import {
+    TgdAnimation,
+    tgdCalcMix,
     tgdCanvasCreateWithContext2D,
     TgdColor,
     type TgdContext,
@@ -44,8 +46,7 @@ function init(context: TgdContext, assets: Assets, onHover: (id: number) => void
     const textureBackground = makeBackgroundTexture(context)
     // A ring of objects, with an id from 1 to COUNT.
     const colors: TgdVec4[] = []
-    const highlights: TgdVec4[] = []
-    const materials: TgdMaterial[] = []
+    const materials: TgdMaterialToon[] = []
     const children: TgdMesh[] = []
     const box = new TgdGeometryBox({ sizeX: 0.6, sizeY: 0.6, sizeZ: 0.6 })
     const sphere = new TgdGeometrySphereIco({ radius: 0.4, subdivisions: 2 })
@@ -57,10 +58,9 @@ function init(context: TgdContext, assets: Assets, onHover: (id: number) => void
     for (let index = 0; index < COUNT; index++) {
         const angle = (2 * Math.PI * index) / COUNT
         const color = TgdColor.fromHSL(index / COUNT, 0.8, 0.5).toVec4()
-        const material = new TgdMaterialToon({ color, shades: 4 })
+        const material = new TgdMaterialToon({ color, shades: 4, specularSharpness: 0.5 })
         const scale = scales[index % scales.length]
         colors.push(color)
-        highlights.push(highlightColor(color))
         materials.push(material)
         children.push({
             id: index + 1,
@@ -86,6 +86,7 @@ function init(context: TgdContext, assets: Assets, onHover: (id: number) => void
         meshes: [root, plane],
         enableIDs: true,
     })
+    const animations = new Animations(context, children)
     // Last position of the pointer, in screen space (between -1 and +1).
     const pointer = { x: 0, y: 0 }
     context.inputs.pointer.eventHover.addListener((event) => {
@@ -97,7 +98,6 @@ function init(context: TgdContext, assets: Assets, onHover: (id: number) => void
         if (id > 0) {
             const index = id - 1
             colors[index] = TgdColor.fromHSL(Math.random(), 1, 0.5).toVec4()
-            highlights[index] = highlightColor(colors[index])
         }
     })
     context.add(
@@ -107,9 +107,9 @@ function init(context: TgdContext, assets: Assets, onHover: (id: number) => void
         deferred,
         // The objects move, so we pick at every frame, even if the pointer does not move.
         () => {
-            const id = deferred.readID(pointer.x, pointer.y)
-            highlight(materials, colors, highlights, id)
-            onHover(id)
+            const index = deferred.readID(pointer.x, pointer.y)
+            animations.hover(index)
+            onHover(index)
         },
         new TgdPainterClear(context, { depth: 1 }),
         new TgdPainterBackground(context, {
@@ -126,6 +126,7 @@ function init(context: TgdContext, assets: Assets, onHover: (id: number) => void
                         new TgdFilterDeferredShading(context, {
                             ...deferred,
                             cavity: {},
+                            shading: false,
                         }),
                     ],
                 }),
@@ -184,7 +185,7 @@ export default function Demo() {
 /**
  * The hovered object is painted in white, the others with their own color.
  */
-function highlight(materials: { color: TgdVec4 }[], colors: TgdVec4[], highlights: TgdVec4[], id: number) {
+function highlight(materials: TgdMaterialToon[], colors: TgdVec4[], highlights: TgdVec4[], id: number) {
     for (let index = 0; index < materials.length; index++) {
         materials[index].color = index + 1 === id ? highlights[index] : colors[index]
     }
@@ -214,4 +215,64 @@ function makeBackgroundTexture(context: TgdContext): TgdTexture2D {
     ctx.fillText("Pick an object", W / 6, H / 4)
     const texture = new TgdTexture2D(context).loadBitmap(canvas)
     return texture
+}
+
+class Animations {
+    private readonly animations = new Map<
+        number,
+        {
+            index: number
+            time: number
+            anim: TgdAnimation | null
+        }
+    >()
+
+    constructor(
+        private readonly context: TgdContext,
+        private readonly meshes: TgdMesh[],
+    ) {}
+
+    hover(index: number) {
+        const DURATION = 500
+        const time = Date.now()
+        for (const [key, val] of this.animations.entries()) {
+            if (key === index) continue
+
+            if (val.anim) {
+                const mesh = this.meshes[val.index]
+                if (!mesh) continue
+
+                this.context.animCancel(val.anim)
+                val.anim = null
+                const duration = Math.min(DURATION, Math.abs(val.time - time))
+                const scale = mesh.transfo.scale.x
+                this.context.animSchedule({
+                    duration,
+                    action: (alpha) => {
+                        const s = tgdCalcMix(scale, 1, alpha)
+                        mesh.transfo.scale.set([s, s, s])
+                    },
+                })
+            }
+        }
+        if (!this.animations.has(index)) {
+            const mesh = this.meshes[index]
+            if (mesh) {
+                const anim: TgdAnimation = {
+                    duration: DURATION,
+                    action: (alpha) => {
+                        const s = tgdCalcMix(1, 2, alpha)
+                        mesh.transfo.scale.set([s, s, s])
+                    },
+                }
+                this.context.animSchedule(anim)
+                this.animations.delete(index)
+                this.animations.set(index, {
+                    anim,
+                    index,
+                    time: Date.now(),
+                })
+            }
+        }
+    }
 }

@@ -1,72 +1,119 @@
 .layout {
-	> aside {
-		display: flex;
-		justify-content: flex-start;
-		align-items: stretch;
-		gap: 0.25em;
-		writing-mode: vertical-rl;
-		text-orientation: mixed;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 100%;
+    place-items: stretch;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    background: var(--theme-color-primary-1);
+    color: var(--theme-color-on-primary-1);
 
-		button {
-			all: inherit;
-			background: var(--theme-color-primary-3);
-			color: var(--theme-color-on-primary-3);
-			cursor: pointer;
-			line-height: 2em;
-			padding: 0;
-			padding-inline: 1em;
-			font-size: 120%;
-			text-decoration: underline;
+    >aside {
+        display: flex;
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: 0.25em;
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
 
-			&.active {
-				background: var(--theme-color-primary-5);
-				color: var(--theme-color-on-primary-5);
-				font-weight: bolder;
-				text-decoration: none;
-			}
-		}
+        button {
+            all: inherit;
+            background: var(--theme-color-primary-3);
+            color: var(--theme-color-on-primary-3);
+            cursor: pointer;
+            line-height: 2em;
+            padding: 0;
+            padding-inline: 1em;
+            font-size: 120%;
+            text-decoration: underline;
 
-		> div:last-child {
-			flex: 1 1 auto;
-			display: flex;
-			justify-content: flex-end;
-			align-items: center;
-			padding-inline-end: 1em;
-		}
-	}
+            &.active {
+                background: var(--theme-color-primary-5);
+                color: var(--theme-color-on-primary-5);
+                font-weight: bolder;
+                text-decoration: none;
+            }
+        }
 
-	> main {
-		position: relative;
-		background: var(--theme-color-primary-5);
-		color: var(--theme-color-on-primary-5);
+        >div:last-child {
+            flex: 1 1 auto;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-inline-end: 1em;
+        }
+    }
 
-		> div {
-			position: absolute;
-			left: 0.5em;
-			top: 0.5em;
-			right: 0.5em;
-			bottom: 0.5em;
-			width: calc(100% - 1em);
-			height: calc(100% - 1em);
-		}
-	}
+    >main {
+        position: relative;
+        background: var(--theme-color-primary-5);
+        color: var(--theme-color-on-primary-5);
 
-	table {
-		display: inline-table;
-		border-collapse: collapse;
-		background-color: var(--theme-color-neutral-5);
-		color: var(--theme-color-on-neutral-5);
-		width: fit-content;
+        >div {
+            position: absolute;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+        }
 
-		td,
-		th {
-			border: 1px solid var(--theme-color-neutral-1);
-			padding: 0.25em 0.5em;
-		}
+        >div.content {
+            box-sizing: border-box;
+            margin: 0;
+            padding: var(--theme-gap-S);
+            overflow: auto;
+            background: var(--theme-color-neutral-1);
+            color: var(--theme-color-on-neutral-1);
+        }
+    }
 
-		th {
-			background-color: var(--theme-color-primary-5);
-			color: var(--theme-color-on-primary-5);
-		}
-	}
+    table {
+        display: inline-table;
+        border-collapse: collapse;
+        background-color: var(--theme-color-neutral-5);
+        color: var(--theme-color-on-neutral-5);
+        width: fit-content;
+
+        td,
+        th {
+            border: 1px solid var(--theme-color-neutral-1);
+            padding: 0.25em 0.5em;
+        }
+
+        th {
+            background-color: var(--theme-color-primary-5);
+            color: var(--theme-color-on-primary-5);
+        }
+    }
+
+    /* Small screens: the menu becomes a single horizontally scrollable row on top. */
+    @media (max-width: 640px) {
+        grid-template-columns: 100%;
+        grid-template-rows: auto 1fr;
+
+        >aside {
+            writing-mode: horizontal-tb;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            scroll-snap-type: x mandatory;
+
+            button {
+                flex: 0 0 auto;
+                scroll-snap-align: start;
+                font-size: 100%;
+            }
+
+            >div:last-child {
+                flex: 1 0 auto;
+                padding-inline: 1em;
+                scroll-snap-align: end;
+            }
+        }
+    }
 }

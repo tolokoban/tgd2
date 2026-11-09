@@ -1,6 +1,16 @@
 .Tgd {
 	display: inline-block;
 	margin: 1em;
+	/* Never wider than the column holding the demo. */
+	max-width: calc(100% - 2em);
+}
+
+/* Phones: horizontal space is precious, keep the vertical margin only. */
+@media (width <= 640px) {
+	.Tgd {
+		margin-inline: 0;
+		max-width: 100%;
+	}
 }
 
 .screen.fullscreen {
@@ -20,10 +30,12 @@
 	}
 }
 
+/*
+ * No `max-width` here: the size is constrained by `.screen` and the canvas
+ * just fills it. Constraining the canvas alone would distort the picture.
+ */
 .Tgd canvas {
 	border: 1px solid #fff;
-	max-width: 100vw;
-	max-height: 100vh;
 }
 
 .relative {
@@ -46,9 +58,19 @@
 	opacity: 1;
 }
 
+/*
+ * Responsive screen: `tgd.tsx` sets an explicit `width` (in px) and an
+ * `aspect-ratio`, but no `height`.
+ * - `max-width: 100%` lets the screen shrink below its nominal width.
+ * - Since `height` is `auto`, it is computed from the *used* width and the
+ *   `aspect-ratio`, so the proportions are kept while shrinking.
+ * - `box-sizing` keeps the border inside the computed size.
+ */
 .screen {
 	position: relative;
 	overflow: hidden;
+	max-width: 100%;
+	box-sizing: border-box;
 }
 
 .screen > canvas.canvas {

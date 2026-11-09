@@ -1,33 +1,15 @@
 /**
  * Warning! This code has been generated automatically.
  */
-import React from "react";
-import { ViewButton } from "@tolokoban/ui";
-import CodeViewer from "@/components/demo/CodeViewer";
-import Demo from "./painters.demo";
+import DemoCode from "@/components/demo/DemoCode"
+import Demo from "./painters.demo"
 
-const FOCUS = {
-	"Initializing WebGL":
-		"    const clear = new TgdPainterClear(ctx, {\n        color: [0.6, 0.6, 0.7, 1],\n        depth: 1,\n    })\n    const cube = new TgdPainterMesh(ctx)\n    const logic = new TgdPainterLogic((_time, delay) => {\n        cube.transfo.orbitAroundY(delay)\n        cube.transfo.orbitAroundX(delay * 0.39409)\n    })\n    const state = new TgdPainterState(ctx, {\n        depth: webglPresetDepth.less,\n        children: [cube],\n    })\n    ctx.add(clear, state, logic)\n    ctx.play()",
-};
-const FULL =
-	'import {\n    type TgdContext,\n    TgdPainterClear,\n    TgdPainterLogic,\n    TgdPainterMesh,\n    TgdPainterState,\n    webglPresetDepth,\n} from "@tolokoban/tgd"\nimport View from "@/components/demo/Tgd"\n\nfunction init(ctx: TgdContext) {\n    const clear = new TgdPainterClear(ctx, {\n        color: [0.6, 0.6, 0.7, 1],\n        depth: 1,\n    })\n    const cube = new TgdPainterMesh(ctx)\n    const logic = new TgdPainterLogic((_time, delay) => {\n        cube.transfo.orbitAroundY(delay)\n        cube.transfo.orbitAroundX(delay * 0.39409)\n    })\n    const state = new TgdPainterState(ctx, {\n        depth: webglPresetDepth.less,\n        children: [cube],\n    })\n    ctx.add(clear, state, logic)\n    ctx.play()\n}\n\nexport default function Demo() {\n    return <View onReady={init} />\n}\n';
+const FOCUS = {"Initializing WebGL":"\tconst clear = new TgdPainterClear(ctx, {\n\t\tcolor: [0.6, 0.6, 0.7, 1],\n\t\tdepth: 1,\n\t});\n\tconst cube = new TgdPainterMesh(ctx);\n\tconst logic = new TgdPainterLogic((_time, delay) => {\n\t\tcube.transfo.orbitAroundY(delay);\n\t\tcube.transfo.orbitAroundX(delay * 0.39409);\n\t});\n\tconst state = new TgdPainterState(ctx, {\n\t\tdepth: webglPresetDepth.less,\n\t\tchildren: [cube],\n\t});\n\tctx.add(clear, state, logic);\n\tctx.play();"}
+const FULL = "import {\n\ttype TgdContext,\n\tTgdPainterClear,\n\tTgdPainterLogic,\n\tTgdPainterMesh,\n\tTgdPainterState,\n\twebglPresetDepth,\n} from \"@tolokoban/tgd\";\nimport View from \"@/components/demo/Tgd\";\n\nfunction init(ctx: TgdContext) {\n\tconst clear = new TgdPainterClear(ctx, {\n\t\tcolor: [0.6, 0.6, 0.7, 1],\n\t\tdepth: 1,\n\t});\n\tconst cube = new TgdPainterMesh(ctx);\n\tconst logic = new TgdPainterLogic((_time, delay) => {\n\t\tcube.transfo.orbitAroundY(delay);\n\t\tcube.transfo.orbitAroundX(delay * 0.39409);\n\t});\n\tconst state = new TgdPainterState(ctx, {\n\t\tdepth: webglPresetDepth.less,\n\t\tchildren: [cube],\n\t});\n\tctx.add(clear, state, logic);\n\tctx.play();\n}\n\nexport default function Demo() {\n\treturn <View onReady={init} />;\n}\n"
 
 export default function DemoContainer() {
-	const [full, setFull] = React.useState(false);
-	return (
-		<>
-			<div className="half-left">
-				<Demo />
-			</div>
-			<div className="half-right">
-				<div>
-					<ViewButton variant="elevated" onClick={() => setFull(!full)}>
-						{full ? "Show code details" : "Show full code"}
-					</ViewButton>
-				</div>
-				<CodeViewer language="tsx" value={full ? FULL : FOCUS} />
-			</div>
-		</>
-	);
+    return <>
+        <div className="half-left"><Demo /></div>
+        <DemoCode focus={FOCUS} full={FULL} />
+    </>
 }

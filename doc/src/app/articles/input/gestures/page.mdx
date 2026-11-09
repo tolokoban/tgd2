@@ -1,0 +1,55 @@
+import Demo from "./_gestures"
+
+# Rotate and scale gestures
+
+Put two fingers on a square to rotate it and scale it.
+Without a touch screen, hold **Shift** and drag a square:
+horizontal moves rotate it, vertical moves scale it.
+
+<Demo />
+
+[`TgdInputPointer`](docs/classes/TgdInputPointer.html) dispatches these events for the gestures:
+
+- `eventRotate`: `angle` is in radians, counter-clockwise, since the start of the gesture.
+- `eventScale`: `scale` is the factor since the start of the gesture.
+- `eventRotateStart` / `eventScaleStart`: the gesture begins (`angle` is 0, `scale` is 1).
+- `eventRotateEnd` / `eventScaleEnd`: the gesture ends, with the last `angle` and `scale`.
+
+Both give the center of the gesture in `current`, in the same coordinates as the other pointer events
+(between -1 and +1). With two fingers, it's the point between the fingers. With Shift+drag, it's the point
+where the pointer went down.
+
+```ts
+const { pointer } = context.inputs
+pointer.eventRotateStart.addListener(() => {
+    startAngle = angle
+})
+pointer.eventScaleStart.addListener(() => {
+    startScale = scale
+})
+pointer.eventRotate.addListener((event) => {
+    transfo.setOrientation(TgdQuat.rotateAroundZ(startAngle + event.angle))
+})
+pointer.eventScale.addListener((event) => {
+    const s = startScale * event.scale
+    transfo.setScale(s, s, s)
+})
+```
+
+Since the values are relative to the start of the gesture, save the state of your object in the "Start" events.
+In this demo, `eventScaleStart` also picks the square under the center of the gesture.
+
+A third finger touching or leaving the screen doesn't restart the gesture: the values stay continuous.
+But if only one finger remains, the gesture ends. The next finger starts a new gesture.
+
+You can tune the Shift+drag gesture:
+
+- `pointer.shiftDragWidthPerTurn`: horizontal distance for a full turn, as a fraction of the canvas width (default `1`).
+- `pointer.shiftDragHeightPerDoubling`: vertical distance to double the scale, as a fraction of the canvas height (default `0.5`).
+- `pointer.shiftDragGesture = false` disables it.
+
+`eventMove` is still dispatched during these gestures.
+
+---
+
+[Back](#/articles/input)

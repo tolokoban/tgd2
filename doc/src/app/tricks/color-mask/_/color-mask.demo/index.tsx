@@ -1,33 +1,15 @@
 /**
  * Warning! This code has been generated automatically.
  */
-import React from "react";
-import { ViewButton } from "@tolokoban/ui";
-import CodeViewer from "@/components/demo/CodeViewer";
-import Demo from "./color-mask.demo";
+import DemoCode from "@/components/demo/DemoCode"
+import Demo from "./color-mask.demo"
 
-const FOCUS = {
-	"Detail #1":
-		"    const invisible = new TgdPainterMeshGltf(context, {\n        asset: assets.glb.suzanne,\n    })\n    const cube = new TgdPainterMesh(context)\n    cube.transfo.setScale(1.6)\n    const clear = new TgdPainterClear(context, {\n        depth: 1,\n        color: [0.3, 0.2, 0.1, 1],\n    })\n    const mask = new TgdPainterState(context, {\n        color: true,\n        children: [invisible],\n    })\n    context.add(\n        clear,\n        new TgdPainterState(context, {\n            depth: webglPresetDepth.lessOrEqual,\n            children: [mask, cube],\n        }),\n        new TgdPainterLogic((time) => {\n            invisible.transfo.setEulerRotation(0, time * 10, 0)\n            cube.transfo.setPosition(2 * Math.cos(time), 0, 0)\n            cube.transfo.setEulerRotation(time * 17.945, 0, 0)\n        }),\n    )\n    context.play()",
-};
-const FULL =
-	'import {\n    type TgdContext,\n    TgdPainterClear,\n    TgdPainterLogic,\n    TgdPainterMesh,\n    TgdPainterMeshGltf,\n    TgdPainterState,\n    webglPresetDepth,\n} from "@tolokoban/tgd"\nimport View, { type Assets } from "@/components/demo/Tgd"\n\nimport SuzanneURL from "@/assets/mesh/suzanne.glb"\nimport React from "react"\nimport { ViewPanel, ViewSwitch } from "@tolokoban/ui"\n\ninterface Controller {\n    setColor(red: boolean, green: boolean, blue: boolean): void\n}\n\nfunction init(context: TgdContext, assets: Assets): Controller {\n    const invisible = new TgdPainterMeshGltf(context, {\n        asset: assets.glb.suzanne,\n    })\n    const cube = new TgdPainterMesh(context)\n    cube.transfo.setScale(1.6)\n    const clear = new TgdPainterClear(context, {\n        depth: 1,\n        color: [0.3, 0.2, 0.1, 1],\n    })\n    const mask = new TgdPainterState(context, {\n        color: true,\n        children: [invisible],\n    })\n    context.add(\n        clear,\n        new TgdPainterState(context, {\n            depth: webglPresetDepth.lessOrEqual,\n            children: [mask, cube],\n        }),\n        new TgdPainterLogic((time) => {\n            invisible.transfo.setEulerRotation(0, time * 10, 0)\n            cube.transfo.setPosition(2 * Math.cos(time), 0, 0)\n            cube.transfo.setEulerRotation(time * 17.945, 0, 0)\n        }),\n    )\n    context.play()\n    return {\n        setColor(red: boolean, green: boolean, blue: boolean) {\n            mask.color.red = red\n            mask.color.green = green\n            mask.color.blue = blue\n        },\n    }\n}\n\nexport default function Demo() {\n    const [R, setR] = React.useState(true)\n    const [G, setG] = React.useState(true)\n    const [B, setB] = React.useState(true)\n    const refController = React.useRef<Controller | null>(null)\n    const handleInit = (context: TgdContext, assets: Assets) => {\n        refController.current = init(context, assets)\n    }\n    React.useEffect(() => {\n        const ctrl = refController.current\n        if (!ctrl) return\n\n        ctrl.setColor(R, G, B)\n    }, [R, G, B])\n\n    return (\n        <View\n            onReady={handleInit}\n            assets={{\n                glb: {\n                    suzanne: SuzanneURL,\n                },\n            }}>\n            <ViewPanel display="flex" gap="L" justifyContent="center">\n                <ViewSwitch value={R} onChange={setR}>\n                    Red\n                </ViewSwitch>\n                <ViewSwitch value={G} onChange={setG}>\n                    Green\n                </ViewSwitch>\n                <ViewSwitch value={B} onChange={setB}>\n                    Blue\n                </ViewSwitch>\n            </ViewPanel>\n        </View>\n    )\n}\n';
+const FOCUS = {"Detail #1":"\tconst invisible = new TgdPainterMeshGltf(context, {\n\t\tasset: assets.glb.suzanne,\n\t});\n\tconst cube = new TgdPainterMesh(context);\n\tcube.transfo.setScale(1.6);\n\tconst clear = new TgdPainterClear(context, {\n\t\tdepth: 1,\n\t\tcolor: [0.3, 0.2, 0.1, 1],\n\t});\n\tconst mask = new TgdPainterState(context, {\n\t\tcolor: true,\n\t\tchildren: [invisible],\n\t});\n\tcontext.add(\n\t\tclear,\n\t\tnew TgdPainterState(context, {\n\t\t\tdepth: webglPresetDepth.lessOrEqual,\n\t\t\tchildren: [mask, cube],\n\t\t}),\n\t\tnew TgdPainterLogic((time) => {\n\t\t\tinvisible.transfo.setEulerRotation(0, time * 10, 0);\n\t\t\tcube.transfo.setPosition(2 * Math.cos(time), 0, 0);\n\t\t\tcube.transfo.setEulerRotation(time * 17.945, 0, 0);\n\t\t}),\n\t);\n\tcontext.play();"}
+const FULL = "import {\n\ttype TgdContext,\n\tTgdPainterClear,\n\tTgdPainterLogic,\n\tTgdPainterMesh,\n\tTgdPainterMeshGltf,\n\tTgdPainterState,\n\twebglPresetDepth,\n} from \"@tolokoban/tgd\";\nimport View, { type Assets } from \"@/components/demo/Tgd\";\n\nimport SuzanneURL from \"@/assets/mesh/suzanne.glb\";\nimport React from \"react\";\nimport { ViewPanel, ViewSwitch } from \"@tolokoban/ui\";\n\ninterface Controller {\n\tsetColor(red: boolean, green: boolean, blue: boolean): void;\n}\n\nfunction init(context: TgdContext, assets: Assets): Controller {\n\tconst invisible = new TgdPainterMeshGltf(context, {\n\t\tasset: assets.glb.suzanne,\n\t});\n\tconst cube = new TgdPainterMesh(context);\n\tcube.transfo.setScale(1.6);\n\tconst clear = new TgdPainterClear(context, {\n\t\tdepth: 1,\n\t\tcolor: [0.3, 0.2, 0.1, 1],\n\t});\n\tconst mask = new TgdPainterState(context, {\n\t\tcolor: true,\n\t\tchildren: [invisible],\n\t});\n\tcontext.add(\n\t\tclear,\n\t\tnew TgdPainterState(context, {\n\t\t\tdepth: webglPresetDepth.lessOrEqual,\n\t\t\tchildren: [mask, cube],\n\t\t}),\n\t\tnew TgdPainterLogic((time) => {\n\t\t\tinvisible.transfo.setEulerRotation(0, time * 10, 0);\n\t\t\tcube.transfo.setPosition(2 * Math.cos(time), 0, 0);\n\t\t\tcube.transfo.setEulerRotation(time * 17.945, 0, 0);\n\t\t}),\n\t);\n\tcontext.play();\n\treturn {\n\t\tsetColor(red: boolean, green: boolean, blue: boolean) {\n\t\t\tmask.color.red = red;\n\t\t\tmask.color.green = green;\n\t\t\tmask.color.blue = blue;\n\t\t},\n\t};\n}\n\nexport default function Demo() {\n\tconst [R, setR] = React.useState(true);\n\tconst [G, setG] = React.useState(true);\n\tconst [B, setB] = React.useState(true);\n\tconst refController = React.useRef<Controller | null>(null);\n\tconst handleInit = (context: TgdContext, assets: Assets) => {\n\t\trefController.current = init(context, assets);\n\t};\n\tReact.useEffect(() => {\n\t\tconst ctrl = refController.current;\n\t\tif (!ctrl) return;\n\n\t\tctrl.setColor(R, G, B);\n\t}, [R, G, B]);\n\n\treturn (\n\t\t<View\n\t\t\tonReady={handleInit}\n\t\t\tassets={{\n\t\t\t\tglb: {\n\t\t\t\t\tsuzanne: SuzanneURL,\n\t\t\t\t},\n\t\t\t}}\n\t\t>\n\t\t\t<ViewPanel display=\"flex\" gap=\"L\" justifyContent=\"center\">\n\t\t\t\t<ViewSwitch value={R} onChange={setR}>\n\t\t\t\t\tRed\n\t\t\t\t</ViewSwitch>\n\t\t\t\t<ViewSwitch value={G} onChange={setG}>\n\t\t\t\t\tGreen\n\t\t\t\t</ViewSwitch>\n\t\t\t\t<ViewSwitch value={B} onChange={setB}>\n\t\t\t\t\tBlue\n\t\t\t\t</ViewSwitch>\n\t\t\t</ViewPanel>\n\t\t</View>\n\t);\n}\n"
 
 export default function DemoContainer() {
-	const [full, setFull] = React.useState(false);
-	return (
-		<>
-			<div className="half-left">
-				<Demo />
-			</div>
-			<div className="half-right">
-				<div>
-					<ViewButton variant="elevated" onClick={() => setFull(!full)}>
-						{full ? "Show code details" : "Show full code"}
-					</ViewButton>
-				</div>
-				<CodeViewer language="tsx" value={full ? FULL : FOCUS} />
-			</div>
-		</>
-	);
+    return <>
+        <div className="half-left"><Demo /></div>
+        <DemoCode focus={FOCUS} full={FULL} />
+    </>
 }

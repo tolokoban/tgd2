@@ -35,6 +35,31 @@ export interface TgdInputPointerEventZoom extends TgdInputPointerModifierKeys {
     preventDefault: () => void
 }
 
+/**
+ * Two fingers pinch to scale.
+ */
+export interface TgdInputPointerEventScale extends TgdInputPointerModifierKeys {
+    /**
+     * Center of the fingers. Around which the scaling takes effect.
+     */
+    current: TgdInputPointerEventFinger
+    /**
+     * The scale factor from the start of the gesture.
+     */
+    scale: number
+}
+
+export interface TgdInputPointerEventRotate extends TgdInputPointerModifierKeys {
+    /**
+     * Center of the fingers. Around which the rotation takes effect.
+     */
+    current: TgdInputPointerEventFinger
+    /**
+     * The angle (in radians) from the start of the gesture.
+     */
+    angle: number
+}
+
 export interface TgdInputPointerEventTap extends TgdInputPointerModifierKeys {
     x: number
     y: number

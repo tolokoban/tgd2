@@ -1,0 +1,28 @@
+import Demo from "./_/main.demo"
+
+# TgdGeometryCube
+
+<Demo />
+
+A regular cube, one of the five [Platonic solids](https://en.wikipedia.org/wiki/Platonic_solid):
+6 faces (squares), 8 vertices and 12 edges.
+Unlike `TgdGeometryBox`, its vertices lie on a sphere of radius 1 (before scaling), like the other Platonic solids. Its edges are `2 / √3` long.
+
+```ts
+const geometry = new TgdGeometryCube({
+    // Optional, default to 1.
+    // A number scales uniformly, an array or a TgdVec3 scales each axis.
+    scale: [1, 2, 1],
+    // Optional, default to [0, 0, 0].
+    center: [0, 0, 0],
+})
+```
+
+Before scaling, all the vertices lie on a sphere of radius 1.
+Every face has its own vertices, so the shading is flat.
+The normals stay perpendicular to the faces, even with a non-uniform scale.
+The geometry has `POSITION`, `NORMAL` and `TEXCOORD_0` attributes:
+each face is mapped on a regular polygon inscribed in the circle of center (0.5, 0.5) and radius 0.5.
+
+The demo uses the deferred shading with the `cavity` effect,
+and a floor that receives the shadow of the solid.

@@ -34,7 +34,7 @@ async function processDemo(relPath: string) {
 		const filename = Path.basename(file);
 
 		const path = Path.resolve(Path.dirname(file), "index.tsx");
-		if (mtime(path) >= mtime(file)) {
+		if (mtime(path) >= mtime(file) && (await isUpToDate(path))) {
 			return;
 		}
 
@@ -48,9 +48,7 @@ async function processDemo(relPath: string) {
 				`/**`,
 				` * Warning! This code has been generated automatically.`,
 				` */`,
-				`import React from "react"`,
-				`import { ViewButton } from "@tolokoban/ui"`,
-				`import CodeViewer from "@/components/demo/CodeViewer"`,
+				`import DemoCode from "@/components/demo/DemoCode"`,
 				`import Demo from "./${filename.substring(0, filename.length - ".tsx".length)}"`,
 				"",
 				`const FOCUS = ${JSON.stringify(focusedCode)}`,
@@ -58,22 +56,10 @@ async function processDemo(relPath: string) {
 				"",
 				"export default function DemoContainer() {",
 				[
-					"const [full, setFull] = React.useState(false)",
 					"return <>",
 					[
 						`<div className="half-left"><Demo /></div>`,
-						`<div className="half-right">`,
-						[
-							"<div>",
-							[
-								`<ViewButton variant="elevated" onClick={() => setFull(!full)}>`,
-								[`{full ? "Show code details" : "Show full code"}`],
-								`</ViewButton>`,
-							],
-							"</div>",
-							`<CodeViewer language="tsx" value={full ? FULL : FOCUS} />`,
-						],
-						"</div>",
+						`<DemoCode focus={FOCUS} full={FULL} />`,
 					],
 					"</>",
 				],
@@ -84,6 +70,15 @@ async function processDemo(relPath: string) {
 		const msg = ex instanceof Error ? ex.message : JSON.stringify(ex);
 		throw Error(`Unable to process demo file "${relPath}":\n${msg}`);
 	}
+}
+
+/**
+ * Files generated with an older template must be regenerated,
+ * even if they are more recent than the demo.
+ */
+async function isUpToDate(path: string): Promise<boolean> {
+	const content = await loadText(path);
+	return content.includes("@/components/demo/DemoCode");
 }
 
 const RX_BEGIN = /^\/\/[ \t]*#(begin|region)[ \t]*([^\n\r]*)$/g;

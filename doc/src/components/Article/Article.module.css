@@ -1,5 +1,14 @@
+/*
+ * Grid of 4 columns: [margin | half | half | margin]
+ * (see `gridTemplateColumns` in `Article.tsx`).
+ */
 .article > * {
     grid-column: 2/4;
+    /*
+     * Grid items default to `min-width: auto` and would stretch their column
+     * to fit wide content. `min-width: 0` keeps them inside the column.
+     */
+    min-width: 0;
 }
 
 .article > :global(.margin-left) {
@@ -7,7 +16,7 @@
 }
 
 .article > :global(.margin-right) {
-    grid-column: 3/4;
+    grid-column: 4/5;
 }
 
 .article > :global(.half-left) {
@@ -15,9 +24,29 @@
 }
 
 .article > :global(.half-right) {
-    grid-column: 2/4;
+    grid-column: 3/5;
 }
 
 .article > :global(.full-width) {
     grid-column: 1/-1;
+}
+
+/*
+ * Phones: thin gutters instead of side margins, and everything stacked.
+ * `!important` is needed to override the inline `grid-template-columns`
+ * set by `ViewPanel`.
+ * `minmax(0, 1fr)` instead of `1fr`, which means `minmax(auto, 1fr)` and
+ * would not let the column shrink below its content.
+ */
+@media (width <= 640px) {
+    .article {
+        grid-template-columns: 0.5em minmax(0, 1fr) minmax(0, 1fr) 0.5em !important;
+    }
+
+    .article > :global(.half-left),
+    .article > :global(.half-right),
+    .article > :global(.margin-left),
+    .article > :global(.margin-right) {
+        grid-column: 2/4;
+    }
 }

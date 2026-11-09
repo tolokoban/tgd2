@@ -1,33 +1,15 @@
 /**
  * Warning! This code has been generated automatically.
  */
-import React from "react";
-import { ViewButton } from "@tolokoban/ui";
-import CodeViewer from "@/components/demo/CodeViewer";
-import Demo from "./element.demo";
+import DemoCode from "@/components/demo/DemoCode"
+import Demo from "./element.demo"
 
-const FOCUS = {
-	"Loading element into texture":
-		'    const loadImage = () => {\n        const elem = document.body.querySelector("details > div > pre")\n        if (!elem || elem.scrollWidth < 1) {\n            setTimeout(loadImage, 500)\n            return\n        }\n        console.log(elem.innerHTML)\n        tgdLoadCanvasFromElement(elem).then((img) => {\n            document.body.appendChild(img)\n            texture.loadBitmap(img)\n        })\n    }\n    loadImage()',
-};
-const FULL =
-	'import {\n    TgdCameraPerspective,\n    type TgdContext,\n    TgdGeometryBox,\n    tgdLoadCanvasFromElement,\n    TgdMaterialDiffuse,\n    TgdMaterialNormals,\n    TgdPainterClear,\n    TgdPainterLogic,\n    TgdPainterMesh,\n    TgdPainterState,\n    TgdTexture2D,\n    webglPresetDepth,\n} from "@tolokoban/tgd"\nimport View from "@/components/demo/Tgd"\n\nfunction init(context: TgdContext) {\n    context.camera = new TgdCameraPerspective({\n        transfo: {\n            distance: 1.2,\n            position: [0, 0, 0],\n        },\n        far: 100,\n        near: 0.1,\n        fovy: Math.PI / 4,\n    })\n    const state = new TgdPainterState(context, {\n        depth: webglPresetDepth.lessOrEqual,\n        children: [\n            new TgdPainterClear(context, {\n                color: [0.3, 0.2, 0.1, 1],\n                depth: 1,\n            }),\n            new TgdPainterLogic((time, delta) => {\n                mesh.transfo.orbitAroundX(delta * 0.573)\n                mesh.transfo.orbitAroundY(delta * 0.741)\n            }),\n        ],\n    })\n    context.add(state)\n    const texture = new TgdTexture2D(context)\n    const geometry = new TgdGeometryBox()\n    const material = new TgdMaterialDiffuse({\n        color: texture,\n    })\n    const mesh = new TgdPainterMesh(context, {\n        geometry,\n        material,\n    })\n    state.add(mesh)\n    context.play()\n\n    const loadImage = () => {\n        const elem = document.body.querySelector("details > div > pre")\n        if (!elem || elem.scrollWidth < 1) {\n            setTimeout(loadImage, 500)\n            return\n        }\n        console.log(elem.innerHTML)\n        tgdLoadCanvasFromElement(elem).then((img) => {\n            document.body.appendChild(img)\n            texture.loadBitmap(img)\n        })\n    }\n    loadImage()\n}\n\nexport default function Demo() {\n    return <View onReady={init} />\n}\n';
+const FOCUS = {"Loading element into texture":"\tconst loadImage = () => {\n\t\tconst elem = document.body.querySelector(\"details > div > pre\");\n\t\tif (!elem || elem.scrollWidth < 1) {\n\t\t\tsetTimeout(loadImage, 500);\n\t\t\treturn;\n\t\t}\n\t\tconsole.log(elem.innerHTML);\n\t\ttgdLoadCanvasFromElement(elem).then((img) => {\n\t\t\tdocument.body.appendChild(img);\n\t\t\ttexture.loadBitmap(img);\n\t\t});\n\t};\n\tloadImage();"}
+const FULL = "import {\n\tTgdCameraPerspective,\n\ttype TgdContext,\n\tTgdGeometryBox,\n\ttgdLoadCanvasFromElement,\n\tTgdMaterialDiffuse,\n\tTgdMaterialNormals,\n\tTgdPainterClear,\n\tTgdPainterLogic,\n\tTgdPainterMesh,\n\tTgdPainterState,\n\tTgdTexture2D,\n\twebglPresetDepth,\n} from \"@tolokoban/tgd\";\nimport View from \"@/components/demo/Tgd\";\n\nfunction init(context: TgdContext) {\n\tcontext.camera = new TgdCameraPerspective({\n\t\ttransfo: {\n\t\t\tdistance: 1.2,\n\t\t\tposition: [0, 0, 0],\n\t\t},\n\t\tfar: 100,\n\t\tnear: 0.1,\n\t\tfovy: Math.PI / 4,\n\t});\n\tconst state = new TgdPainterState(context, {\n\t\tdepth: webglPresetDepth.lessOrEqual,\n\t\tchildren: [\n\t\t\tnew TgdPainterClear(context, {\n\t\t\t\tcolor: [0.3, 0.2, 0.1, 1],\n\t\t\t\tdepth: 1,\n\t\t\t}),\n\t\t\tnew TgdPainterLogic((time, delta) => {\n\t\t\t\tmesh.transfo.orbitAroundX(delta * 0.573);\n\t\t\t\tmesh.transfo.orbitAroundY(delta * 0.741);\n\t\t\t}),\n\t\t],\n\t});\n\tcontext.add(state);\n\tconst texture = new TgdTexture2D(context);\n\tconst geometry = new TgdGeometryBox();\n\tconst material = new TgdMaterialDiffuse({\n\t\tcolor: texture,\n\t});\n\tconst mesh = new TgdPainterMesh(context, {\n\t\tgeometry,\n\t\tmaterial,\n\t});\n\tstate.add(mesh);\n\tcontext.play();\n\n\tconst loadImage = () => {\n\t\tconst elem = document.body.querySelector(\"details > div > pre\");\n\t\tif (!elem || elem.scrollWidth < 1) {\n\t\t\tsetTimeout(loadImage, 500);\n\t\t\treturn;\n\t\t}\n\t\tconsole.log(elem.innerHTML);\n\t\ttgdLoadCanvasFromElement(elem).then((img) => {\n\t\t\tdocument.body.appendChild(img);\n\t\t\ttexture.loadBitmap(img);\n\t\t});\n\t};\n\tloadImage();\n}\n\nexport default function Demo() {\n\treturn <View onReady={init} />;\n}\n"
 
 export default function DemoContainer() {
-	const [full, setFull] = React.useState(false);
-	return (
-		<>
-			<div className="half-left">
-				<Demo />
-			</div>
-			<div className="half-right">
-				<div>
-					<ViewButton variant="elevated" onClick={() => setFull(!full)}>
-						{full ? "Show code details" : "Show full code"}
-					</ViewButton>
-				</div>
-				<CodeViewer language="tsx" value={full ? FULL : FOCUS} />
-			</div>
-		</>
-	);
+    return <>
+        <div className="half-left"><Demo /></div>
+        <DemoCode focus={FOCUS} full={FULL} />
+    </>
 }
