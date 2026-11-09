@@ -1,5 +1,14 @@
+/*
+ * Grid of 4 columns: [margin | half | half | margin]
+ * (see `gridTemplateColumns` in `Article.tsx`).
+ */
 .src-components-Article-Article-module_article_hDgXcT > * {
     grid-column: 2/4;
+    /*
+     * Grid items default to `min-width: auto` and would stretch their column
+     * to fit wide content. `min-width: 0` keeps them inside the column.
+     */
+    min-width: 0;
 }
 
 .src-components-Article-Article-module_article_hDgXcT > .margin-left {
@@ -7,7 +16,7 @@
 }
 
 .src-components-Article-Article-module_article_hDgXcT > .margin-right {
-    grid-column: 3/4;
+    grid-column: 4/5;
 }
 
 .src-components-Article-Article-module_article_hDgXcT > .half-left {
@@ -15,12 +24,32 @@
 }
 
 .src-components-Article-Article-module_article_hDgXcT > .half-right {
-    grid-column: 2/4;
+    grid-column: 3/5;
 }
 
 .src-components-Article-Article-module_article_hDgXcT > .full-width {
     grid-column: 1/-1;
 }
 
+/*
+ * Phones: thin gutters instead of side margins, and everything stacked.
+ * `!important` is needed to override the inline `grid-template-columns`
+ * set by `ViewPanel`.
+ * `minmax(0, 1fr)` instead of `1fr`, which means `minmax(auto, 1fr)` and
+ * would not let the column shrink below its content.
+ */
+@media (width <= 640px) {
+    .src-components-Article-Article-module_article_hDgXcT {
+        grid-template-columns: 0.5em minmax(0, 1fr) minmax(0, 1fr) 0.5em !important;
+    }
 
-/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoic3JjX2FwcF9wYWdlX3RzeC5jc3MiLCJzb3VyY2VzIjpbIi9ob21lL3RvbG9rb2Jhbi9Db2RlL2dpdGh1Yi9nYW1lL3RnZDIvZG9jL3NyYy9jb21wb25lbnRzL0FydGljbGUvQXJ0aWNsZS5tb2R1bGUuY3NzIl0sInNvdXJjZXNDb250ZW50IjpbIi5hcnRpY2xlID4gKiB7XG4gICAgZ3JpZC1jb2x1bW46IDIvNDtcbn1cblxuLmFydGljbGUgPiA6Z2xvYmFsKC5tYXJnaW4tbGVmdCkge1xuICAgIGdyaWQtY29sdW1uOiAxLzI7XG59XG5cbi5hcnRpY2xlID4gOmdsb2JhbCgubWFyZ2luLXJpZ2h0KSB7XG4gICAgZ3JpZC1jb2x1bW46IDMvNDtcbn1cblxuLmFydGljbGUgPiA6Z2xvYmFsKC5oYWxmLWxlZnQpIHtcbiAgICBncmlkLWNvbHVtbjogMS8zO1xufVxuXG4uYXJ0aWNsZSA+IDpnbG9iYWwoLmhhbGYtcmlnaHQpIHtcbiAgICBncmlkLWNvbHVtbjogMi80O1xufVxuXG4uYXJ0aWNsZSA+IDpnbG9iYWwoLmZ1bGwtd2lkdGgpIHtcbiAgICBncmlkLWNvbHVtbjogMS8tMTtcbn1cbiJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtJQUNJLGdCQUFnQjtBQUNwQjs7QUFFQTtJQUNJLGdCQUFnQjtBQUNwQjs7QUFFQTtJQUNJLGdCQUFnQjtBQUNwQjs7QUFFQTtJQUNJLGdCQUFnQjtBQUNwQjs7QUFFQTtJQUNJLGdCQUFnQjtBQUNwQjs7QUFFQTtJQUNJLGlCQUFpQjtBQUNyQiJ9*/
+    .src-components-Article-Article-module_article_hDgXcT > .half-left,
+    .src-components-Article-Article-module_article_hDgXcT > .half-right,
+    .src-components-Article-Article-module_article_hDgXcT > .margin-left,
+    .src-components-Article-Article-module_article_hDgXcT > .margin-right {
+        grid-column: 2/4;
+    }
+}
+
+
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoic3JjX2FwcF9wYWdlX3RzeC5jc3MiLCJzb3VyY2VzIjpbIi9ob21lL3RvbG9rb2Jhbi9Db2RlL2dpdGh1Yi9nYW1lL3RnZDIvZG9jL3NyYy9jb21wb25lbnRzL0FydGljbGUvQXJ0aWNsZS5tb2R1bGUuY3NzIl0sInNvdXJjZXNDb250ZW50IjpbIi8qXG4gKiBHcmlkIG9mIDQgY29sdW1uczogW21hcmdpbiB8IGhhbGYgfCBoYWxmIHwgbWFyZ2luXVxuICogKHNlZSBgZ3JpZFRlbXBsYXRlQ29sdW1uc2AgaW4gYEFydGljbGUudHN4YCkuXG4gKi9cbi5hcnRpY2xlID4gKiB7XG4gICAgZ3JpZC1jb2x1bW46IDIvNDtcbiAgICAvKlxuICAgICAqIEdyaWQgaXRlbXMgZGVmYXVsdCB0byBgbWluLXdpZHRoOiBhdXRvYCBhbmQgd291bGQgc3RyZXRjaCB0aGVpciBjb2x1bW5cbiAgICAgKiB0byBmaXQgd2lkZSBjb250ZW50LiBgbWluLXdpZHRoOiAwYCBrZWVwcyB0aGVtIGluc2lkZSB0aGUgY29sdW1uLlxuICAgICAqL1xuICAgIG1pbi13aWR0aDogMDtcbn1cblxuLmFydGljbGUgPiA6Z2xvYmFsKC5tYXJnaW4tbGVmdCkge1xuICAgIGdyaWQtY29sdW1uOiAxLzI7XG59XG5cbi5hcnRpY2xlID4gOmdsb2JhbCgubWFyZ2luLXJpZ2h0KSB7XG4gICAgZ3JpZC1jb2x1bW46IDQvNTtcbn1cblxuLmFydGljbGUgPiA6Z2xvYmFsKC5oYWxmLWxlZnQpIHtcbiAgICBncmlkLWNvbHVtbjogMS8zO1xufVxuXG4uYXJ0aWNsZSA+IDpnbG9iYWwoLmhhbGYtcmlnaHQpIHtcbiAgICBncmlkLWNvbHVtbjogMy81O1xufVxuXG4uYXJ0aWNsZSA+IDpnbG9iYWwoLmZ1bGwtd2lkdGgpIHtcbiAgICBncmlkLWNvbHVtbjogMS8tMTtcbn1cblxuLypcbiAqIFBob25lczogdGhpbiBndXR0ZXJzIGluc3RlYWQgb2Ygc2lkZSBtYXJnaW5zLCBhbmQgZXZlcnl0aGluZyBzdGFja2VkLlxuICogYCFpbXBvcnRhbnRgIGlzIG5lZWRlZCB0byBvdmVycmlkZSB0aGUgaW5saW5lIGBncmlkLXRlbXBsYXRlLWNvbHVtbnNgXG4gKiBzZXQgYnkgYFZpZXdQYW5lbGAuXG4gKiBgbWlubWF4KDAsIDFmcilgIGluc3RlYWQgb2YgYDFmcmAsIHdoaWNoIG1lYW5zIGBtaW5tYXgoYXV0bywgMWZyKWAgYW5kXG4gKiB3b3VsZCBub3QgbGV0IHRoZSBjb2x1bW4gc2hyaW5rIGJlbG93IGl0cyBjb250ZW50LlxuICovXG5AbWVkaWEgKHdpZHRoIDw9IDY0MHB4KSB7XG4gICAgLmFydGljbGUge1xuICAgICAgICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IDAuNWVtIG1pbm1heCgwLCAxZnIpIG1pbm1heCgwLCAxZnIpIDAuNWVtICFpbXBvcnRhbnQ7XG4gICAgfVxuXG4gICAgLmFydGljbGUgPiA6Z2xvYmFsKC5oYWxmLWxlZnQpLFxuICAgIC5hcnRpY2xlID4gOmdsb2JhbCguaGFsZi1yaWdodCksXG4gICAgLmFydGljbGUgPiA6Z2xvYmFsKC5tYXJnaW4tbGVmdCksXG4gICAgLmFydGljbGUgPiA6Z2xvYmFsKC5tYXJnaW4tcmlnaHQpIHtcbiAgICAgICAgZ3JpZC1jb2x1bW46IDIvNDtcbiAgICB9XG59XG4iXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7OztFQUdFO0FBQ0Y7SUFDSSxnQkFBZ0I7SUFDaEI7OztNQUdFO0lBQ0YsWUFBWTtBQUNoQjs7QUFFQTtJQUNJLGdCQUFnQjtBQUNwQjs7QUFFQTtJQUNJLGdCQUFnQjtBQUNwQjs7QUFFQTtJQUNJLGdCQUFnQjtBQUNwQjs7QUFFQTtJQUNJLGdCQUFnQjtBQUNwQjs7QUFFQTtJQUNJLGlCQUFpQjtBQUNyQjs7QUFFQTs7Ozs7O0VBTUU7QUFDRjtJQUNJO1FBQ0ksMkVBQTJFO0lBQy9FOztJQUVBOzs7O1FBSUksZ0JBQWdCO0lBQ3BCO0FBQ0oifQ==*/
