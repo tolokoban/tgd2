@@ -11,7 +11,7 @@ import { TgdTexture2D } from "@tgd/texture"
 import { tgdCanvasCreateGradientHorizontal } from "@tgd/utils"
 import { TgdVertexArray } from "@tgd/vao"
 import { TgdPainter } from "../painter"
-import { fragCodeSphere, TgdPointsCloudFragCodeSphereOptions } from "./shaders/frag-sphere"
+import { fragCodeSphere, type TgdPointsCloudFragCodeSphereOptions } from "./shaders/frag-sphere"
 import { vertCode, vertInstancesCode } from "./shaders/vert"
 
 interface TgdPainterPointsCloudMorphingData {

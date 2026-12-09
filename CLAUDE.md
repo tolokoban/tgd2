@@ -28,7 +28,7 @@ cd lib && npm start          # watch build of the library
 cd doc && npm start          # dev server for the docs/demos
 
 cd doc && npm run generate   # regenerate routes.ts and demo index.tsx files after adding pages/demos
-cd lib && npm test           # Jest (math/utils only, no WebGL)
+cd lib && npm test           # Vitest in headless Chromium (math/utils, real 2D canvas)
 cd lib && npm run lint
 npm run format               # oxfmt on lib/ and doc/
 npm run patch | npm run minor  # bump the version everywhere (version.mjs syncs lib, lib/src, doc, tst, lib/src/version.ts)
@@ -38,7 +38,7 @@ npm run patch | npm run minor  # bump the version everywhere (version.mjs syncs 
 
 - **Feature first, then a demo.** A new library feature (painter, material, util) comes with a page and a
   live demo in `doc/` that uses it through the public `@tolokoban/tgd` import. The demo is the real test
-  of rendering code. Jest only covers pure math/utils.
+  of rendering code. Vitest only covers math/utils (with a real 2D canvas).
 - **Typical "new painter" checklist:**
   1. `lib/src/painter/<name>/<name>.ts` + `index.ts`. **Shaders are always written with
      `TgdPainterProgram`** (no new `.vert.ts` / `.frag.ts` files, no hand-built `TgdProgram` + VAO).

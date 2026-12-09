@@ -1,3 +1,6 @@
+// Load the whole library first: its circular imports only resolve in the barrel order.
+import "@tgd"
+
 import { TgdGeometryCube } from "./cube"
 import { TgdGeometryDodecahedron } from "./dodecahedron"
 import { TgdGeometryIcosahedron } from "./icosahedron"
@@ -6,7 +9,14 @@ import { TgdGeometryTetrahedron } from "./tetrahedron"
 import type { TgdGeometry } from "../geometry"
 import type { TgdGeometryPlatonicSolidOptions } from "./platonic"
 
-const CASES: Array<[name: string, factory: (options?: TgdGeometryPlatonicSolidOptions) => TgdGeometry, triangles: number, volume: number]> = [
+const CASES: Array<
+    [
+        name: string,
+        factory: (options?: TgdGeometryPlatonicSolidOptions) => TgdGeometry,
+        triangles: number,
+        volume: number,
+    ]
+> = [
     ["tetrahedron", (options) => new TgdGeometryTetrahedron(options), 4, volumeTetrahedron()],
     ["cube", (options) => new TgdGeometryCube(options), 12, (2 / Math.sqrt(3)) ** 3],
     ["octahedron", (options) => new TgdGeometryOctahedron(options), 8, 4 / 3],

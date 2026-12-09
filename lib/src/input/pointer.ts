@@ -17,6 +17,8 @@ interface TgdInputPointerGesture {
     distance: number
     /** Angle of the vector from first to second finger, unwrapped to be continuous. */
     angle: number
+    /** Last angle of the vector from first to second finger, between -PI and +PI. */
+    rawAngle: number
     /** Angle of the vector from first to second finger at the start of the gesture. */
     startAngle: number
     /** Last dispatched scale. */
@@ -355,10 +357,11 @@ export class TgdInputPointer {
             ? {
                   distance: distance / previous.scale,
                   angle,
+                  rawAngle: angle,
                   startAngle: angle - (previous.angle - previous.startAngle),
                   scale: previous.scale,
               }
-            : { distance, angle, startAngle: angle, scale: 1 }
+            : { distance, angle, rawAngle: angle, startAngle: angle, scale: 1 }
         if (!previous) {
             this.gestureDispatch(event, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2, 1, 0, "start")
         }
@@ -378,9 +381,12 @@ export class TgdInputPointer {
 
         const [a, b] = fingers
         // Unwrap the angle to keep it continuous when crossing ±PI.
-        let delta = gestureAngle(a, b) - gesture.angle
+        // We compare raw angles, so that the delta is always within one turn.
+        const rawAngle = gestureAngle(a, b)
+        let delta = rawAngle - gesture.rawAngle
         if (delta > Math.PI) delta -= 2 * Math.PI
         else if (delta < -Math.PI) delta += 2 * Math.PI
+        gesture.rawAngle = rawAngle
         gesture.angle += delta
         gesture.scale = gestureDistance(a, b) / gesture.distance
         this.gestureDispatch(

@@ -1,0 +1,15 @@
+/**
+ * Warning! This code has been generated automatically.
+ */
+import DemoCode from "@/components/demo/DemoCode"
+import Demo from "./create.demo"
+
+const FOCUS = {"createAndCheck()":"function createAndCheck(\n    text: string,\n    errorCorrection: TgdQRCodeErrorCorrection,\n    setDecoded: (text: string | null) => void,\n): HTMLCanvasElement {\n    const canvas = tgdQRCodeCreate(text, {\n        size: 256,\n        errorCorrection,\n        margin: 2,\n    })\n    // Decode the image we just created, to check the round trip.\n    setDecoded(tgdQRCodeRead(canvas))\n    return canvas\n}"}
+const FULL = "import { type TgdQRCodeErrorCorrection, tgdQRCodeCreate, tgdQRCodeRead } from \"@tolokoban/tgd\"\nimport { ViewInputText, ViewOptions } from \"@tolokoban/ui\"\nimport React from \"react\"\n\nexport default function Demo() {\n    const [text, setText] = React.useState(\"https://tolokoban.github.io/tgd2\")\n    const [errorCorrection, setErrorCorrection] = React.useState<TgdQRCodeErrorCorrection>(\"M\")\n    const [decoded, setDecoded] = React.useState<string | null>(null)\n    const [error, setError] = React.useState(\"\")\n    const refContainer = React.useRef<HTMLDivElement | null>(null)\n    React.useEffect(() => {\n        const container = refContainer.current\n        if (!container) return\n\n        try {\n            const canvas = createAndCheck(text, errorCorrection, setDecoded)\n            container.replaceChildren(canvas)\n            setError(\"\")\n        } catch (ex) {\n            container.replaceChildren()\n            setError(ex instanceof Error ? ex.message : `${ex}`)\n        }\n    }, [text, errorCorrection])\n    return (\n        <div>\n            <ViewInputText label=\"Text to encode\" value={text} onChange={setText} />\n            <ViewOptions\n                label=\"Error correction\"\n                value={errorCorrection}\n                onChange={(value) => setErrorCorrection(value as TgdQRCodeErrorCorrection)}>\n                <div key=\"L\">L (7%)</div>\n                <div key=\"M\">M (15%)</div>\n                <div key=\"Q\">Q (25%)</div>\n                <div key=\"H\">H (30%)</div>\n            </ViewOptions>\n            <div ref={refContainer} />\n            {error ? (\n                <p style={{ color: \"#f77\" }}>{error}</p>\n            ) : (\n                <p>\n                    <code>tgdQRCodeRead()</code> reads back: <b>{decoded ?? \"(nothing)\"}</b>\n                </p>\n            )}\n        </div>\n    )\n}\n\nfunction createAndCheck(\n    text: string,\n    errorCorrection: TgdQRCodeErrorCorrection,\n    setDecoded: (text: string | null) => void,\n): HTMLCanvasElement {\n    const canvas = tgdQRCodeCreate(text, {\n        size: 256,\n        errorCorrection,\n        margin: 2,\n    })\n    // Decode the image we just created, to check the round trip.\n    setDecoded(tgdQRCodeRead(canvas))\n    return canvas\n}\n"
+
+export default function DemoContainer() {
+    return <>
+        <div className="half-left"><Demo /></div>
+        <DemoCode focus={FOCUS} full={FULL} />
+    </>
+}

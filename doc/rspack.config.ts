@@ -29,6 +29,15 @@ export default function (
 	argv: Record<string, unknown>,
 ): Rspack.Configuration {
 	const isProdMode = argv.mode === "production";
+	// In dev-server mode only, use the snapshot of the library that `lib`'s
+	// watcher writes after each successful compilation (`npm run sync`).
+	// Production builds keep resolving the package normally.
+	const isServeMode = Boolean(env.RSPACK_SERVE);
+	const devLibAlias: Record<string, string> = isServeMode
+		? {
+				"@tolokoban/tgd$": Path.resolve(__dirname, "../lib/.dev-dist/index.js"),
+			}
+		: {};
 	if (isProdMode) {
 		console.log("+------------+");
 		console.log("| PRODUCTION |");
@@ -59,6 +68,7 @@ export default function (
 			enforceExtension: false,
 			alias: {
 				"@": Path.resolve(__dirname, "src/"),
+				...devLibAlias,
 			},
 		},
 		devtool: isProdMode ? false : "inline-source-map",

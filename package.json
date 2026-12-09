@@ -20,7 +20,7 @@
         "minor": "npm version minor --no-git-tag-version && node version.mjs",
         "patch": "npm version patch --no-git-tag-version && node version.mjs",
         "prestart": "npm run build",
-        "start": "http-server doc/build/ -p 0 -o"
+        "start": "concurrently -k -n lib,doc -c blue,magenta \"cd lib && npm start\" \"wait-on lib/.dev-dist/index.js && cd doc && npm start\""
     },
     "repository": {
         "type": "git",
@@ -45,11 +45,13 @@
     "devDependencies": {
         "@biomejs/biome": "^2.4.16",
         "@types/node": "^25.6.0",
+        "concurrently": "^10.0.7",
         "http-server": "^14.1.1",
         "lefthook": "^1.13.0",
         "oxfmt": "^0.54.0",
         "oxlint": "^1.69.0",
         "prettier": "^3.6.2",
-        "typescript": "^5.9.2"
+        "typescript": "^5.9.2",
+        "wait-on": "^9.5.1"
     }
 }

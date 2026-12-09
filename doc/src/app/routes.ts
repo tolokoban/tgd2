@@ -159,6 +159,7 @@ export const ROUTES: Record<RoutePath, string[]> = {
     "/articles/utils/loaders": ["/articles/utils/loaders"],
     "/articles/utils/loaders/tgdLoadCanvasFromCamera": ["/articles/utils/loaders/tgdLoadCanvasFromCamera"],
     "/articles/utils/loaders/tgdLoadImageFromElement": ["/articles/utils/loaders/tgdLoadImageFromElement"],
+    "/articles/utils/qrcode": ["/articles/utils/qrcode"],
     "/example": ["/example"],
     "/example/fonts": ["/example/fonts"],
     "/example/retro-futuristic-screen": ["/example/retro-futuristic-screen"],

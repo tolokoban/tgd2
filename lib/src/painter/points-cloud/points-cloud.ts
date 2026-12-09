@@ -14,11 +14,11 @@ import { TgdPainter } from "../painter"
 import { fragCodeFlat } from "./shaders/frag-flat"
 import {
     fragCodeSphere,
-    TgdPointsCloudFragCodeSphereOptions,
+    type TgdPointsCloudFragCodeSphereOptions,
 } from "./shaders/frag-sphere"
 import { vertInstancesCode } from "./shaders/vert"
 
-export { TgdPointsCloudFragCodeSphereOptions }
+export type { TgdPointsCloudFragCodeSphereOptions }
 
 export interface TgdPainterPointsCloudOptions {
     name?: string

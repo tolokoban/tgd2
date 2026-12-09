@@ -1,0 +1,57 @@
+import CreateDemo from "./_create"
+import PhotoDemo from "./_photo"
+import WebcamDemo from "./_webcam"
+
+# QR Codes
+
+Create and read QR Codes, without any external library.
+
+## [tgdQRCodeCreate](docs/functions/tgdQRCodeCreate.html)
+
+<CreateDemo />
+
+`tgdQRCodeCreate(text, options)` returns a square canvas. The text is encoded in UTF-8 with the
+smallest version (from 1 to 40) that can hold it. Options:
+
+- `size`: side of the canvas, in pixels (default `256`).
+- `errorCorrection`: `"L"`, `"M"`, `"Q"` or `"H"` (default `"M"`). The higher, the more damage the code survives, and the bigger it gets.
+- `margin`: white border, in modules (default `4`).
+- `colorDark` / `colorLight`: CSS colors (default black on white).
+
+## Reading a QR Code from a picture
+
+<PhotoDemo />
+
+Reading a QR Code from a photo takes three steps:
+
+1. [tgdQRCodeFind](docs/functions/tgdQRCodeFind.html) looks for the QR Code, even rotated or seen in
+   perspective, and returns its [geometry](docs/interfaces/TgdQRCodeGeometry.html): its four corners
+   and its number of modules (the little squares), or `null`.
+2. [tgdQRCodeExtract](docs/functions/tgdQRCodeExtract.html) samples each module of this geometry and
+   paints a straight, pure black and white QR Code.
+3. [tgdQRCodeRead](docs/functions/tgdQRCodeRead.html) decodes it, and returns the text or `null`.
+
+```ts
+const geometry = tgdQRCodeFind(photo)
+if (geometry) {
+    const text = tgdQRCodeRead(tgdQRCodeExtract(photo, geometry))
+}
+```
+
+## [tgdQRCodeWebcam](docs/functions/tgdQRCodeWebcam.html)
+
+<WebcamDemo />
+
+`tgdQRCodeWebcam(options)` opens the webcam (the back camera on phones), and resolves to the text of
+the first QR Code it reads. Then it stops the webcam. Options:
+
+- `signal`: an `AbortSignal` to stop scanning. The promise then resolves to `null`.
+- `video`: a `<video>` element to show the stream to the user.
+- `onFrame(geometry)`: called after each scan, with the geometry of the QR Code (or `null`), in
+  pixels of the video stream. Useful to draw a frame around the code.
+- `facingMode`: `"environment"` (default) or `"user"`.
+- `interval`: seconds between two scans (default `0.1`).
+
+---
+
+[Back](#/articles/utils)

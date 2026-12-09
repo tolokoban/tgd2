@@ -22,7 +22,7 @@ import Layout2 from "./articles/layout"
 import Layout55 from "./articles/painter/layout"
 import Layout83 from "./articles/painter/framebuffer/layout"
 import Layout113 from "./articles/painter/points-cloud/variant/layout"
-import Layout156 from "./tricks/layout"
+import Layout157 from "./tricks/layout"
 import Loading0 from "./loading"
 import NotFound0 from "./404"
 const Page0 = React.lazy(() => import("./page"))
@@ -160,20 +160,21 @@ const Page140 = React.lazy(() => import("./articles/utils/page.mdx"))
 const Page141 = React.lazy(() => import("./articles/utils/easing/page.mdx"))
 const Page143 = React.lazy(() => import("./articles/utils/loaders/tgdLoadCanvasFromCamera/page.mdx"))
 const Page144 = React.lazy(() => import("./articles/utils/loaders/tgdLoadImageFromElement/page.mdx"))
-const Page146 = React.lazy(() => import("./example/fonts/page"))
-const Page147 = React.lazy(() => import("./example/retro-futuristic-screen/page"))
-const Page148 = React.lazy(() => import("./quick-start/page.mdx"))
-const Page149 = React.lazy(() => import("./tools/page.mdx"))
-const Page150 = React.lazy(() => import("./tools/filter/page"))
-const Page151 = React.lazy(() => import("./tools/gltf/page"))
-const Page152 = React.lazy(() => import("./tools/palette/page"))
-const Page155 = React.lazy(() => import("./tools/palette/[value]/page"))
-const Page156 = React.lazy(() => import("./tricks/page.mdx"))
-const Page157 = React.lazy(() => import("./tricks/color-mask/page.mdx"))
-const Page158 = React.lazy(() => import("./tricks/color-mask/2/page.mdx"))
-const Page159 = React.lazy(() => import("./tricks/color-mask/3/page.mdx"))
-const Page160 = React.lazy(() => import("./tricks/object-picker/page.mdx"))
-const Page161 = React.lazy(() => import("./tricks/stereo-vision/page.mdx"))
+const Page145 = React.lazy(() => import("./articles/utils/qrcode/page.mdx"))
+const Page147 = React.lazy(() => import("./example/fonts/page"))
+const Page148 = React.lazy(() => import("./example/retro-futuristic-screen/page"))
+const Page149 = React.lazy(() => import("./quick-start/page.mdx"))
+const Page150 = React.lazy(() => import("./tools/page.mdx"))
+const Page151 = React.lazy(() => import("./tools/filter/page"))
+const Page152 = React.lazy(() => import("./tools/gltf/page"))
+const Page153 = React.lazy(() => import("./tools/palette/page"))
+const Page156 = React.lazy(() => import("./tools/palette/[value]/page"))
+const Page157 = React.lazy(() => import("./tricks/page.mdx"))
+const Page158 = React.lazy(() => import("./tricks/color-mask/page.mdx"))
+const Page159 = React.lazy(() => import("./tricks/color-mask/2/page.mdx"))
+const Page160 = React.lazy(() => import("./tricks/color-mask/3/page.mdx"))
+const Page161 = React.lazy(() => import("./tricks/object-picker/page.mdx"))
+const Page162 = React.lazy(() => import("./tricks/stereo-vision/page.mdx"))
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function App({ lang }: { lang?: string }) {
@@ -319,21 +320,22 @@ export default function App({ lang }: { lang?: string }) {
     const pg141 = Page141
     const pg143 = Page143
     const pg144 = Page144
-    const pg146 = Page146
+    const pg145 = Page145
     const pg147 = Page147
     const pg148 = Page148
     const pg149 = Page149
     const pg150 = Page150
     const pg151 = Page151
     const pg152 = Page152
-    const pg155 = Page155
-    const ly156 = Layout156
+    const pg153 = Page153
     const pg156 = Page156
+    const ly157 = Layout157
     const pg157 = Page157
     const pg158 = Page158
     const pg159 = Page159
     const pg160 = Page160
     const pg161 = Page161
+    const pg162 = Page162
     return (
         <Route path="/" Page={pg0} Layout={ly0} NotFound={NotFound0} fallback={fb0} context={context}>
             <Route path="/api" Page={pg1} NotFound={NotFound0} fallback={fb0} context={context}/>
@@ -510,29 +512,30 @@ export default function App({ lang }: { lang?: string }) {
                         <Route path="/articles/utils/loaders/tgdLoadCanvasFromCamera" Page={pg143} NotFound={NotFound0} fallback={fb0} context={context}/>
                         <Route path="/articles/utils/loaders/tgdLoadImageFromElement" Page={pg144} NotFound={NotFound0} fallback={fb0} context={context}/>
                     </Route>
+                    <Route path="/articles/utils/qrcode" Page={pg145} NotFound={NotFound0} fallback={fb0} context={context}/>
                 </Route>
             </Route>
             <Route path="/example" NotFound={NotFound0} fallback={fb0} context={context}>
-                <Route path="/example/fonts" Page={pg146} NotFound={NotFound0} fallback={fb0} context={context}/>
-                <Route path="/example/retro-futuristic-screen" Page={pg147} NotFound={NotFound0} fallback={fb0} context={context}/>
+                <Route path="/example/fonts" Page={pg147} NotFound={NotFound0} fallback={fb0} context={context}/>
+                <Route path="/example/retro-futuristic-screen" Page={pg148} NotFound={NotFound0} fallback={fb0} context={context}/>
             </Route>
-            <Route path="/quick-start" Page={pg148} NotFound={NotFound0} fallback={fb0} context={context}/>
-            <Route path="/tools" Page={pg149} NotFound={NotFound0} fallback={fb0} context={context}>
-                <Route path="/tools/filter" Page={pg150} NotFound={NotFound0} fallback={fb0} context={context}/>
-                <Route path="/tools/gltf" Page={pg151} NotFound={NotFound0} fallback={fb0} context={context}/>
-                <Route path="/tools/palette" Page={pg152} NotFound={NotFound0} fallback={fb0} context={context}>
+            <Route path="/quick-start" Page={pg149} NotFound={NotFound0} fallback={fb0} context={context}/>
+            <Route path="/tools" Page={pg150} NotFound={NotFound0} fallback={fb0} context={context}>
+                <Route path="/tools/filter" Page={pg151} NotFound={NotFound0} fallback={fb0} context={context}/>
+                <Route path="/tools/gltf" Page={pg152} NotFound={NotFound0} fallback={fb0} context={context}/>
+                <Route path="/tools/palette" Page={pg153} NotFound={NotFound0} fallback={fb0} context={context}>
                     <Route path="/tools/palette/PalettePreviewDisk" NotFound={NotFound0} fallback={fb0} context={context}/>
                     <Route path="/tools/palette/PalettePreviewHorizontal" NotFound={NotFound0} fallback={fb0} context={context}/>
-                    <Route path="/tools/palette/[value]" Page={pg155} NotFound={NotFound0} fallback={fb0} context={context}/>
+                    <Route path="/tools/palette/[value]" Page={pg156} NotFound={NotFound0} fallback={fb0} context={context}/>
                 </Route>
             </Route>
-            <Route path="/tricks" Page={pg156} Layout={ly156} NotFound={NotFound0} fallback={fb0} context={context}>
-                <Route path="/tricks/color-mask" Page={pg157} NotFound={NotFound0} fallback={fb0} context={context}>
-                    <Route path="/tricks/color-mask/2" Page={pg158} NotFound={NotFound0} fallback={fb0} context={context}/>
-                    <Route path="/tricks/color-mask/3" Page={pg159} NotFound={NotFound0} fallback={fb0} context={context}/>
+            <Route path="/tricks" Page={pg157} Layout={ly157} NotFound={NotFound0} fallback={fb0} context={context}>
+                <Route path="/tricks/color-mask" Page={pg158} NotFound={NotFound0} fallback={fb0} context={context}>
+                    <Route path="/tricks/color-mask/2" Page={pg159} NotFound={NotFound0} fallback={fb0} context={context}/>
+                    <Route path="/tricks/color-mask/3" Page={pg160} NotFound={NotFound0} fallback={fb0} context={context}/>
                 </Route>
-                <Route path="/tricks/object-picker" Page={pg160} NotFound={NotFound0} fallback={fb0} context={context}/>
-                <Route path="/tricks/stereo-vision" Page={pg161} NotFound={NotFound0} fallback={fb0} context={context}/>
+                <Route path="/tricks/object-picker" Page={pg161} NotFound={NotFound0} fallback={fb0} context={context}/>
+                <Route path="/tricks/stereo-vision" Page={pg162} NotFound={NotFound0} fallback={fb0} context={context}/>
             </Route>
         </Route>
     )

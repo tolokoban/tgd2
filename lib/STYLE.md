@@ -9,9 +9,11 @@ is written so new code looks like the existing code.
 - Build: `build-typescript-library --allow-circular` (`npm start` watches, `npm run build` builds once).
 - API docs: `typedoc` (`npm run doc`) writes to `../doc/public/docs`. **TSDoc comments are the public
   documentation**, so they must stay accurate.
-- Tests: Jest + jsdom + `jest-canvas-mock`. Tests are `*.test.ts` files next to the code they test
-  (mostly in `math/` and `utils/`). There is no WebGL in the tests, so painters are tested visually
-  in `tst/` and the `doc/` demos, not in Jest.
+- Tests: Vitest in browser mode (`vitest.config.mts`): the tests run in a headless Chromium driven by
+  Playwright, so they have a real 2D canvas. Tests are `*.test.ts` files next to the code they test
+  (mostly in `math/` and `utils/`). Painters are still tested visually in `tst/` and the `doc/` demos.
+  The test globals (`describe`, `it`, `expect`) need no import. First run on a new machine:
+  `npx playwright install chromium`.
 - Formatting: `oxfmt` (root `.oxfmtrc.json`): **4 spaces, no semicolons, double quotes, print width 120**.
   Prettier config: trailing commas `es5`.
 - Lint: ESLint with `typescript-eslint` + `unicorn`. Unused variables are allowed only with a `_` prefix.
