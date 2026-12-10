@@ -1,0 +1,86 @@
+.src-components-demo-CodeViewer-CodeViewer-module_CodeViewer_PtL7M5 {
+    display: inline-block;
+    position: relative;
+    font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+    font-size: 0.9rem;
+    background: #0d1117;
+    color: #eee;
+    padding: 0.5em;
+    margin: 0.5em;
+    /*
+     * `inline-block` makes the viewer as wide as its longest line.
+     * `max-width` caps it to the column (minus the 2 margins), and
+     * `overflow: auto` then scrolls long lines inside the viewer
+     * instead of widening the page.
+     * `border-box` keeps padding and border inside that max width.
+     */
+    box-sizing: border-box;
+    max-width: calc(100% - 1em);
+    overflow: auto;
+    box-shadow: 0 0.25em 0.5em #fff1;
+    border: 1px solid #fff3;
+}
+
+.src-components-demo-CodeViewer-CodeViewer-module_popup_nSDZCR {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+}
+
+.src-components-demo-CodeViewer-CodeViewer-module_popup_nSDZCR > div {
+    background: var(--theme-color-secondary-5);
+    color: var(--theme-color-on-secondary-5);
+}
+
+.src-components-demo-CodeViewer-CodeViewer-module_CodeViewer_PtL7M5 .function {
+    color: mediumpurple;
+}
+
+.src-components-demo-CodeViewer-CodeViewer-module_CodeViewer_PtL7M5 .keyword {
+    color: #f53;
+}
+
+.src-components-demo-CodeViewer-CodeViewer-module_CodeViewer_PtL7M5 .string {
+    color: greenyellow;
+}
+
+.src-components-demo-CodeViewer-CodeViewer-module_CodeViewer_PtL7M5 .operator {
+    color: orange;
+}
+
+.src-components-demo-CodeViewer-CodeViewer-module_CodeViewer_PtL7M5 .punctuation {
+    color: cyan;
+}
+
+.src-components-demo-CodeViewer-CodeViewer-module_CodeViewer_PtL7M5 .template-string {
+    background: #9f02;
+}
+
+.src-components-demo-CodeViewer-CodeViewer-module_CodeViewer_PtL7M5 .interpolation {
+    font-style: italic;
+}
+
+.src-components-demo-CodeViewer-CodeViewer-module_CodeViewer_PtL7M5 .number {
+    font-weight: bold;
+}
+
+.src-components-demo-CodeViewer-CodeViewer-module_CodeViewer_PtL7M5 .comment {
+    opacity: 0.6;
+}
+
+.src-components-demo-DemoCode-DemoCode-module_DemoCode_D01yQt > .src-components-demo-DemoCode-DemoCode-module_buttons_VvW1U9 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+}
+
+.src-components-InputFile-InputFile-module_InputFile_i4po6F > input {
+	display: none;
+}
+
+
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoic3JjX2FwcF9hcnRpY2xlc191dGlsc19xcmNvZGVfcGFnZV9tZHgtc3JjX2NvbXBvbmVudHNfZGVtb19Db2RlVmlld2VyX0NvZGVWaWV3ZXJfbW9kdWxlX2Nzcy5jc3MiLCJzb3VyY2VzIjpbIi9ob21lL3RvbG9rb2Jhbi9Db2RlL2dpdGh1Yi9nYW1lL3RnZDIvZG9jL3NyYy9jb21wb25lbnRzL2RlbW8vQ29kZVZpZXdlci9Db2RlVmlld2VyLm1vZHVsZS5jc3MiLCIvaG9tZS90b2xva29iYW4vQ29kZS9naXRodWIvZ2FtZS90Z2QyL2RvYy9zcmMvY29tcG9uZW50cy9kZW1vL0RlbW9Db2RlL0RlbW9Db2RlLm1vZHVsZS5jc3MiLCIvaG9tZS90b2xva29iYW4vQ29kZS9naXRodWIvZ2FtZS90Z2QyL2RvYy9zcmMvY29tcG9uZW50cy9JbnB1dEZpbGUvSW5wdXRGaWxlLm1vZHVsZS5jc3MiXSwic291cmNlc0NvbnRlbnQiOlsiLkNvZGVWaWV3ZXIge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgZm9udC1mYW1pbHk6IENvbnNvbGFzLCBNb25hY28sIFwiQW5kYWxlIE1vbm9cIiwgXCJVYnVudHUgTW9ub1wiLCBtb25vc3BhY2U7XG4gICAgZm9udC1zaXplOiAwLjlyZW07XG4gICAgYmFja2dyb3VuZDogIzBkMTExNztcbiAgICBjb2xvcjogI2VlZTtcbiAgICBwYWRkaW5nOiAwLjVlbTtcbiAgICBtYXJnaW46IDAuNWVtO1xuICAgIC8qXG4gICAgICogYGlubGluZS1ibG9ja2AgbWFrZXMgdGhlIHZpZXdlciBhcyB3aWRlIGFzIGl0cyBsb25nZXN0IGxpbmUuXG4gICAgICogYG1heC13aWR0aGAgY2FwcyBpdCB0byB0aGUgY29sdW1uIChtaW51cyB0aGUgMiBtYXJnaW5zKSwgYW5kXG4gICAgICogYG92ZXJmbG93OiBhdXRvYCB0aGVuIHNjcm9sbHMgbG9uZyBsaW5lcyBpbnNpZGUgdGhlIHZpZXdlclxuICAgICAqIGluc3RlYWQgb2Ygd2lkZW5pbmcgdGhlIHBhZ2UuXG4gICAgICogYGJvcmRlci1ib3hgIGtlZXBzIHBhZGRpbmcgYW5kIGJvcmRlciBpbnNpZGUgdGhhdCBtYXggd2lkdGguXG4gICAgICovXG4gICAgYm94LXNpemluZzogYm9yZGVyLWJveDtcbiAgICBtYXgtd2lkdGg6IGNhbGMoMTAwJSAtIDFlbSk7XG4gICAgb3ZlcmZsb3c6IGF1dG87XG4gICAgYm94LXNoYWRvdzogMCAwLjI1ZW0gMC41ZW0gI2ZmZjE7XG4gICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZjM7XG59XG5cbi5wb3B1cCB7XG4gICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgIGxlZnQ6IDA7XG4gICAgdG9wOiAwO1xuICAgIHdpZHRoOiAxMDAlO1xuICAgIGhlaWdodDogMTAwJTtcbiAgICBkaXNwbGF5OiBncmlkO1xuICAgIHBsYWNlLWl0ZW1zOiBjZW50ZXI7XG59XG5cbi5wb3B1cCA+IGRpdiB7XG4gICAgYmFja2dyb3VuZDogdmFyKC0tdGhlbWUtY29sb3Itc2Vjb25kYXJ5LTUpO1xuICAgIGNvbG9yOiB2YXIoLS10aGVtZS1jb2xvci1vbi1zZWNvbmRhcnktNSk7XG59XG5cbi5Db2RlVmlld2VyIDpnbG9iYWwoLmZ1bmN0aW9uKSB7XG4gICAgY29sb3I6IG1lZGl1bXB1cnBsZTtcbn1cblxuLkNvZGVWaWV3ZXIgOmdsb2JhbCgua2V5d29yZCkge1xuICAgIGNvbG9yOiAjZjUzO1xufVxuXG4uQ29kZVZpZXdlciA6Z2xvYmFsKC5zdHJpbmcpIHtcbiAgICBjb2xvcjogZ3JlZW55ZWxsb3c7XG59XG5cbi5Db2RlVmlld2VyIDpnbG9iYWwoLm9wZXJhdG9yKSB7XG4gICAgY29sb3I6IG9yYW5nZTtcbn1cblxuLkNvZGVWaWV3ZXIgOmdsb2JhbCgucHVuY3R1YXRpb24pIHtcbiAgICBjb2xvcjogY3lhbjtcbn1cblxuLkNvZGVWaWV3ZXIgOmdsb2JhbCgudGVtcGxhdGUtc3RyaW5nKSB7XG4gICAgYmFja2dyb3VuZDogIzlmMDI7XG59XG5cbi5Db2RlVmlld2VyIDpnbG9iYWwoLmludGVycG9sYXRpb24pIHtcbiAgICBmb250LXN0eWxlOiBpdGFsaWM7XG59XG5cbi5Db2RlVmlld2VyIDpnbG9iYWwoLm51bWJlcikge1xuICAgIGZvbnQtd2VpZ2h0OiBib2xkO1xufVxuXG4uQ29kZVZpZXdlciA6Z2xvYmFsKC5jb21tZW50KSB7XG4gICAgb3BhY2l0eTogMC42O1xufVxuIiwiLkRlbW9Db2RlID4gLmJ1dHRvbnMge1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgZmxleC13cmFwOiB3cmFwO1xuICAgIGdhcDogMC41ZW07XG59XG4iLCIuSW5wdXRGaWxlID4gaW5wdXQge1xuXHRkaXNwbGF5OiBub25lO1xufVxuIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0lBQ0kscUJBQXFCO0lBQ3JCLGtCQUFrQjtJQUNsQixzRUFBc0U7SUFDdEUsaUJBQWlCO0lBQ2pCLG1CQUFtQjtJQUNuQixXQUFXO0lBQ1gsY0FBYztJQUNkLGFBQWE7SUFDYjs7Ozs7O01BTUU7SUFDRixzQkFBc0I7SUFDdEIsMkJBQTJCO0lBQzNCLGNBQWM7SUFDZCxnQ0FBZ0M7SUFDaEMsdUJBQXVCO0FBQzNCOztBQUVBO0lBQ0ksa0JBQWtCO0lBQ2xCLE9BQU87SUFDUCxNQUFNO0lBQ04sV0FBVztJQUNYLFlBQVk7SUFDWixhQUFhO0lBQ2IsbUJBQW1CO0FBQ3ZCOztBQUVBO0lBQ0ksMENBQTBDO0lBQzFDLHdDQUF3QztBQUM1Qzs7QUFFQTtJQUNJLG1CQUFtQjtBQUN2Qjs7QUFFQTtJQUNJLFdBQVc7QUFDZjs7QUFFQTtJQUNJLGtCQUFrQjtBQUN0Qjs7QUFFQTtJQUNJLGFBQWE7QUFDakI7O0FBRUE7SUFDSSxXQUFXO0FBQ2Y7O0FBRUE7SUFDSSxpQkFBaUI7QUFDckI7O0FBRUE7SUFDSSxrQkFBa0I7QUFDdEI7O0FBRUE7SUFDSSxpQkFBaUI7QUFDckI7O0FBRUE7SUFDSSxZQUFZO0FBQ2hCOztBQ3hFQTtJQUNJLGFBQWE7SUFDYixlQUFlO0lBQ2YsVUFBVTtBQUNkOztBQ0pBO0NBQ0MsYUFBYTtBQUNkIn0=*/
